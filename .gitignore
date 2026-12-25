@@ -1,0 +1,17 @@
+# LaTeX build files
+/*.aux
+/*.log
+/*.out
+/*.toc
+/*.fls
+/*.fdb_latexmk
+/*.synctex.gz
+
+# Lean and Python build files
+/verification/.lake/
+/verification/lake-manifest.json
+*.olean
+*.ilean
+__pycache__/
+*.pyc
+

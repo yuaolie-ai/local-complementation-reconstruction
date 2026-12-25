@@ -1,0 +1,2118 @@
+% Research manuscript. Compile twice with LaTeX, or use Tectonic.
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem}
+\usepackage[a4paper,textwidth=152mm,textheight=235mm,headsep=8mm,headheight=14pt,centering]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\definecolor{ink}{RGB}{23,60,85}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Reconstructing partially labelled graphs from local complementations},pdfauthor={Aolie Yu}}
+\newtheorem*{mainthm}{Main theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Reconstruction from local complementations]{Reconstructing partially labelled graphs\\ from local complementations}
+\author{Aolie Yu}
+\date{}
+\subjclass[2020]{Primary 05C60, Secondary 05C76}
+\keywords{Graph reconstruction, local complementation, partially labelled graphs, vertex operations}
+\begin{document}
+\begin{abstract}
+For each vertex of a finite simple graph, complement the subgraph induced by its open neighbourhood and retain all vertices. The resulting multiset of graphs is given up to isomorphisms fixing a prescribed set of labels, with the centre of each operation hidden. We prove that if at least two vertices are labelled, the multiset determines the graph up to a label-preserving isomorphism whenever at most five vertices are unlabelled. The bound is sharp. Adjoining five labelled isolated vertices to each of the triangular prism and the wheel on six vertices gives two nonisomorphic graphs with the same multiset. Consequently six labels are necessary and sufficient for a uniform guarantee at order eleven. The proof first recovers every edge incident with a labelled vertex, up to a common renumbering of the unlabelled vertices. It then reconstructs the remaining graph by tracking changes in the multiplicities of its binary neighbourhood vectors.
+\end{abstract}
+\maketitle
+
+\section*{Introduction}
+
+Let $G$ be a finite simple graph on a set $V$. For $v\in V$, the
+\emph{local complement} $G*v$ is obtained by complementing the graph
+induced by the open neighbourhood of $v$ and leaving the other edges
+unchanged. Suppose that we are given one such graph for each vertex,
+but the vertex used to produce each graph has been forgotten. How many
+vertices must retain their identities across the resulting graphs in
+order to determine $G$?
+
+Fix a partition $V=R\sqcup U$. The vertices of $R$ carry distinct labels.
+We call the vertices of $U$ \emph{ordinary} and put
+$r=|R|$, $k=|U|$ and $n=r+k$. An $R$-isomorphism fixes $R$ pointwise.
+Write $[G]_R$ for the $R$-isomorphism class of $G$ and define its
+\emph{local complementation deck} by
+\[
+  D_R(G)=\{\!\{[G*v]_R:v\in V\}\!\}.
+\]
+We refer to the occurrences in this multiset as \emph{cards}. Thus
+$D_R(G)=D_R(H)$ means that there is a bijection $\sigma:V\to V$ and, for
+each $v$, an $R$-isomorphism $f_v:G*v\to H*\sigma(v)$. There is no
+requirement that $f_v(v)=\sigma(v)$, that the $f_v$ agree on $U$, or
+even that $\sigma$ preserve $R$. If $f_v(v)=\sigma(v)$ holds for a single
+card, complementing once more at the corresponding vertices gives
+$G\cong_R H$. The difficulty lies in recognising a possible centre.
+
+\begin{mainthm}
+Let $R$ be any prescribed set of at least two labelled vertices.
+If $|V\setminus R|\le 5$, then
+\[
+   D_R(G)=D_R(H)\quad\Longrightarrow\quad G\cong_R H.
+\]
+The constant $5$ is best possible. On eleven vertices there are two
+nonisomorphic graphs with five labelled vertices and equal decks.
+\end{mainthm}
+
+Let $\rho(n)$ be the least $r$ such that every graph of order $n$ is
+reconstructible for every choice of $r$ labels. The theorem implies
+$\rho(n)\le n-5$ for $n\ge7$. We shall see that $\rho(11)=6$.
+In particular, the extremal assertion concerns a uniform bound on the
+number of ordinary vertices. It leaves open the value of $\rho(n)$
+at other orders.
+
+\subsection*{Related work}
+Stanley~\cite{Stanley} studied reconstruction from the multiset of
+graphs obtained by switching at a vertex, which toggles the incident
+edges. The use of a prescribed permutation group in reconstruction
+also occurs in Thatte's work on edge reconstruction~\cite{Thatte}.
+Here the group is the pointwise stabiliser of $R$, and the pairs
+toggled at a centre depend on its neighbourhood in the unknown graph.
+
+Local complementation occurs in the theory of vertex-minors~\cite{Oum}
+and describes local Clifford equivalence of graph states~\cite{VdN}.
+Adcock, Morley-Short, Dahlberg and Silverstone~\cite{Adcock} studied
+the graphs of transitions within local complementation orbits.
+Our datum is the multiset of destinations of all single steps from one
+unknown starting graph. Multiplicities matter, including those of steps
+that return to the starting isomorphism class. Danielsen and
+Parker~\cite[Example~10]{DP} give the transitions between the two
+six-vertex graphs used below. Adding labelled isolated vertices will
+balance the multiplicities and give the sharpness example.
+
+\subsection*{Outline}
+We first recover the edges meeting $R$. The remaining graph on $U$
+is coloured by neighbourhoods in $R$. A change in the number of
+vertices of colour zero allows us to compare two possible inverse
+centres on a common card. If this number is constant, every nonzero
+colour class satisfies a local degree identity. The identity leads to
+two smaller problems. One concerns proper colourings and the additive
+relations among the colours. The other concerns an unlabelled graph
+whose deck contains extra copies of the graph itself. We treat these
+problems in Sections~\ref{sec:proper} and~\ref{sec:padded} and finish
+the proof in Section~\ref{sec:end}.
+
+\section{Recovering the labelled incidences}\label{sec:labels}
+
+Assume throughout the proof of sufficiency that the decks agree,
+$r\ge2$ and $k\le5$. Write adjacency indicators in $\mathbb F_2$.
+For distinct $x,y$ we have
+\begin{equation}\label{eq:local}
+ (G*v)_{xy}=G_{xy}+G_{xv}G_{vy}.
+\end{equation}
+In particular, the row of the centre is unchanged. For fixed distinct
+$i,j\in R$, partition $V\setminus\{i,j\}$ by the adjacency pairs
+$10,01,11,00$ to $i,j$, with sizes $a,b,c,z$ in $G$. Use primes for
+$H$. At a common neighbour of $i,j$, local complementation toggles
+$ij$ but preserves $a+b$, since the two entries for each other vertex
+are toggled together.
+
+\begin{lemma}\label{lem:fixed}
+The graphs induced by $R$ in $G$ and $H$ coincide.
+\end{lemma}
+\begin{proof}
+Suppose $G_{ij}=0$ and $H_{ij}=1$. Counting cards with $ij$ present
+gives $c=n-c'$. The card $G*i$ preserves both the absence of $ij$ and
+the value of $a+b$. Its match in $H$ is centred at a common neighbour,
+so $a+b=a'+b'$. Conversely, $H*i$ and $H*j$ both match
+common-neighbour cards of $G$. The numbers of unequal pairs in these
+two cards are $c'+b'$ and $a'+c'$, respectively. It follows that
+$a'=b'=c'$. This contradicts
+$c'=n-c=2+a+b+z=2+2c'+z$. The other orientation is symmetric.
+\end{proof}
+
+\begin{lemma}\label{lem:degrees}
+Every labelled vertex has the same degree in $G$ and $H$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:fixed} we can distinguish the cards toggling $ij$.
+Consequently $c=c'$ and, if $c>0$, also $a+b=a'+b'$.
+
+Suppose first that both labelled degrees differ between the graphs.
+Every card preserving $ij$ preserves at least one of the two original
+degrees, since its centre is a non-neighbour of at least one endpoint.
+Hence no such card can preserve both degrees, as its match on the other
+side would then preserve neither. This rules out $G_{ij}=0$ by taking
+the card $G*i$. If $G_{ij}=1$, the degree of $j$ in $G*i$ is $1+a+b$.
+It must equal the degree of $j$ in $H$, since the degree of $i$ in
+this card differs from its degree in $H$. Interchanging $i,j$ gives
+the same value for the degree of $i$ in $H$. Thus the endpoints have
+equal degrees within each graph by symmetry between $G$ and $H$. If $c>0$, equality of the sums of
+their degrees is now a contradiction. If $c=0$, put $a=b=t$ and
+$a'=b'=t'$. The same equations give $t'=2t$ and $t=2t'$, again
+excluding a difference.
+
+There is therefore at most one labelled vertex $i$ of different degree.
+It has no common neighbour with any other labelled vertex $j$, since
+otherwise the degree sum at $i,j$ is preserved. If $ij$ is an edge,
+the preceding argument with $G*i$ gives $1+a+b=1+b'=1+b$.
+Thus $a=0$ and likewise $a'=0$, a contradiction. Hence $i$ has no
+labelled neighbour in either graph.
+
+Write $p=\deg_G(i)>q=\deg_H(i)$ after exchanging the graphs if necessary.
+At least $n-p$ cards have degree $p$ at $i$ and at least $n-q$ cards
+have degree $q$ there. Thus $p+q\ge n$ and $p\le k$.
+
+\smallskip\noindent\emph{Case 1. $p<k$.}
+The inequalities $k+2\le p+q\le2k-3$ force
+$(k,r,p,q)=(5,2,4,3)$. Equality in the count shows that every centre
+in $X=N_G(i)$ reduces the degree of $i$ by one. For $x\in X$ let
+$d_x$ and $e_x$ count its neighbours in $X$ and in
+$V\setminus(X\cup\{i\})$, respectively. Thus $d_x-e_x=1$.
+In the card $G*i$, the degree of $i$ before complementing at $x$ minus its degree afterwards is
+\[
+ (3-d_x)-e_x=2-2e_x.
+\]
+This is even, and centres outside $X$ do not change that degree.
+The card $G*i$ cannot be inverted to a graph in which $i$ has degree
+three, contradicting the matching.
+
+\smallskip\noindent\emph{Case 2. $p=k$.}
+In $G$, no edge joins $R\setminus\{i\}$ to $\{i\}\cup U$.
+Local complementation preserves the component partition, since each
+deleted edge is replaced by a path through the centre and the operation
+is an involution. The same separation holds in $H$.
+
+To raise the degree of $i$ to $k$ in $H$, a centre must lie in
+$Y=N_H(i)$, miss every other vertex of $Y$, and see all of $U\setminus Y$.
+All such centres have identical open neighbourhoods. There are at least
+$r$ of them, since every labelled centre in $G$ preserves degree $k$
+at $i$. On complementing at one of these centres, all of them retain
+their common neighbourhood, as they are pairwise nonadjacent.
+
+Choose any $j\in R\setminus\{i\}$. The restrictions of $G*j$ and $G*i$
+to $U$ are $T=G[U]$ and its complement $\overline T$. Hence $T$ has a
+pair $a_1,a_2$ of vertices with equal open neighbourhoods and
+$\overline T$ has such a pair $b_1,b_2$, each pair having degree $|U\setminus Y|=k-q$
+in its respective graph. In $T$ the first pair is
+nonadjacent and the second is adjacent. The pairs are disjoint, since
+a common vertex would force the edge between the two remaining vertices
+to be both present and absent. The four incidences between the pairs
+are all equal. If all are present, then $\deg_T(a_1)\ge2$ while
+$\deg_{\overline T}(b_1)\le1$, since at most one further vertex exists.
+If all are absent, the inequalities reverse. This contradiction proves
+the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:alignment}
+After one permutation of $U$ in $H$, the two graphs agree on every
+edge with at least one endpoint in $R$.
+\end{proposition}
+\begin{proof}
+Let $A=G[R]=H[R]$. Restrict all cards to $R$ and subtract the common
+multiset of contributions $A*i$ for $i\in R$. Taking the symmetric
+difference of each remaining graph with $A$ gives the edge set of a
+clique on $N_G(u)\cap R$ for each $u\in U$. A nonempty edge set determines
+its support. Thus every neighbourhood of size at least two is known with
+multiplicity. For each $i\in R$, subtract its degree in $A$ and the
+contributions of the recovered neighbourhoods from its degree in
+Lemma~\ref{lem:degrees}. The remainder counts the occurrences of
+$\{i\}$. The number of empty neighbourhoods follows from $k$.
+Matching equal neighbourhoods proves the claim.
+\end{proof}
+
+\section{The coloured graph on the ordinary vertices}\label{sec:counts}
+
+Use Proposition~\ref{prop:alignment} to fix a common numbering of $U$.
+Write $T=G[U]$ and $T'=H[U]$. Give each $u\in U$ the colour
+\[
+  c_u=(G_{iu})_{i\in R}=(H_{iu})_{i\in R}\in\mathbb F_2^R.
+\]
+A colour-preserving isomorphism $T\to T'$ extends by the identity
+on $R$ to the required isomorphism. Every card likewise determines
+a coloured graph on its ordinary vertices, up to colour-preserving
+isomorphism. The multiset of these coloured graphs is therefore common
+to the two decks. We shall use the sum over all cards of any invariant
+of such a coloured graph.
+
+Write $M$ for the multiplicity function of the colours and $[b]$ for
+the function that is one at $b$ and zero elsewhere. All multiplicities
+and their differences are taken over the integers. Colour addition
+is in $\mathbb F_2^R$. Put $Z=\{u:c_u=0\}$.
+
+\subsection{Changes in colour multiplicities}
+For a labelled centre $i$, let $z_i$ be column $i$ of the adjacency
+matrix of $G[R]$. The card toggles all pairs in $S_i=\{u:c_u(i)=1\}$
+and acts on colours by $b\mapsto b+b(i)z_i$. This linear map is an
+involution because $z_i(i)=0$. It preserves the zero colour and equality
+of colours. In particular, a triple of colours summing to zero has
+either zero or two of its vertices in $S_i$.
+
+At an ordinary centre $u$ the new colour at $x$ is $c_x+T_{ux}c_u$.
+The change in multiplicities is
+\begin{equation}\label{eq:delta}
+ D_u=\sum_{x\sim_T u}\bigl([c_x+c_u]-[c_x]\bigr).
+\end{equation}
+The multiset of the $D_u$ is common to the two graphs. Indeed, first
+project each card to its colour multiplicities. Only after taking this
+projection do we subtract the identical contributions of the labelled
+centres. Subtract $M$ from each remaining vector. This argument does
+not separate the two kinds of centres among the full cards.
+
+Write $n_T(u,b)$ for the number of neighbours of $u$ of colour $b$.
+Then
+\begin{equation}\label{eq:translation}
+  D_u(b)=n_T(u,b+c_u)-n_T(u,b)=-D_u(b+c_u).
+\end{equation}
+In particular, $D_u(0)=n_T(u,c_u)-n_T(u,0)$.
+Summing~\eqref{eq:delta} by edges yields a common vector
+\begin{equation}\label{eq:flow}
+ \mathcal L=\sum_{u\in U}D_u
+   =\sum_{ux\in E(T)}\bigl(2[c_u+c_x]-[c_u]-[c_x]\bigr).
+\end{equation}
+
+For any linear functional $\ell:\mathbb F_2^R\to\mathbb F_2$, set
+$X=\{u:\ell(c_u)=1\}$. The two graphs have the same multiset
+\begin{equation}\label{eq:projection}
+ \{\!\{\deg_T(u)-2\deg_{T[X]}(u):u\in X\}\!\}.
+\end{equation}
+To see this, sum each $D_u$ over the colours on which $\ell$ takes
+the value one. The result is zero when $u\notin X$. Otherwise precisely
+the neighbours of $u$ change sides of $X$, giving the displayed
+increment. Delete $k-|X|$ zero occurrences. This proves the claim even
+if some centres in $X$ give zero as well.
+
+\subsection{Counting ordinary edges}
+For a graph $T$ of order $k$ write $e(T)$ for its size and $\tau(T)$
+for its number of triangles. The sum of the ordinary edge counts over
+ordinary centres is
+\begin{equation}\label{eq:F}
+ F(T)=\sum_{u\in U}e(T*u)
+     =k e(T)+\sum_{u\in U}\binom{\deg_T(u)}2-6\tau(T).
+\end{equation}
+Indeed the change at $u$ is $\binom{\deg_T(u)}2$ minus twice the number
+of edges in its neighbourhood, and each triangle is counted at its three
+vertices. At a labelled centre $i$ the ordinary edge count is
+\begin{equation}\label{eq:flip}
+ e(T)+\binom{|S_i|}2-2e(T[S_i]).
+\end{equation}
+The sum of~\eqref{eq:F} and all the contributions~\eqref{eq:flip}
+is determined by the deck. In particular, if all edge counts between
+and within colour classes agree, then $F(T)=F(T')$.
+
+\begin{lemma}\label{lem:gain}
+Suppose $T'$ is obtained by adding the three edges on an independent
+triple $P$ of $T$. For $w\notin P$ put $t_w=|N_T(w)\cap P|$. Then
+\begin{equation}\label{eq:triangle}
+ F(T')-F(T)=6+\sum_{w\notin P}\left(3+2t_w-6\binom{t_w}{2}\right).
+\end{equation}
+If the colours of $P$ sum to zero and the coloured decks agree,
+some vertex outside $P$ is adjacent to every vertex of $P$.
+\end{lemma}
+\begin{proof}
+The edge count increases by three. The degree term in~\eqref{eq:F}
+increases by $3+2\sum_w t_w$ and the triangle count increases by
+$1+\sum_w\binom{t_w}{2}$. Substitution gives~\eqref{eq:triangle}.
+For $t_w=0,1,2,3$ the summands are $3,5,1,-9$, respectively.
+At any labelled centre at most two vertices of $P$ are selected,
+so~\eqref{eq:flip} increases by either three or one. If every $t_w$
+were at most two, the total edge count over the cards would increase.
+\end{proof}
+
+\section{Cards that change the number of zero vertices}\label{sec:active}
+
+Throughout this section \(r\geq 2\), \(k\leq 5\), and \(G,H\) have equal
+decks, with multiplicities. By the alignment result, \(G[R]=H[R]\) and
+the two graphs have the same colour multiplicities \(M\) on \(U\).
+Write \(T=G[U]\) and \(T'=H[U]\). We call a centre \emph{active} if
+local complementation there changes the number of vertices of colour
+zero. Thus an ordinary centre \(u\) is active precisely when
+\(D_u(0)\ne 0\).
+
+\begin{proposition}\label{prop:active}
+If either graph has an active centre, then \(G\cong_R H\).
+\end{proposition}
+
+A labelled centre \(i\) acts on colours by \(v\mapsto v+v_i z_i\),
+where \(z_i\) is the \(i\)th column of the adjacency matrix on \(R\).
+Since \((z_i)_i=0\), this map is an involution fixing zero. An ordinary
+centre of colour zero also preserves all colours. The number of
+vertices of colour zero can be read from each card, since it simply
+counts the ordinary vertices with no labelled neighbour. Hence the centres of
+two matching cards with zero count different from \(M(0)\) are both
+ordinary and both have nonzero colour.
+
+Identify such a pair of cards by an isomorphism fixing \(R\), and
+denote the resulting graph by \(K\). The two centres become vertices
+\(x,y\) of \(K\), possibly equal. Local complementation commutes with
+isomorphisms and is an involution. Thus, up to separate renumberings
+of \(U\), we may write
+\[
+                 G=K*x,\qquad H=K*y.
+\]
+Write \(J=K[U]\), let \(J_{uv}\) be its adjacency indicators, and
+denote the colours on \(K\) by \(C_u\). In \(K*x\) the colour at \(u\)
+is \(C_u+J_{xu}C_x\), and similarly for \(K*y\). The two resulting
+colourings have the same multiplicities. We shall use both this
+equality and the equality of decks of the resulting graphs. In particular, the
+renumbering that identifies the two cards need not align the
+colours of the original graphs. Whenever we subsequently match the
+colours and ordinary edges by a single permutation, extending that
+permutation by the identity on \(R\) gives an isomorphism of the full
+graphs, since their induced subgraphs on \(R\) already agree.
+
+Here are two consequences of the counting identities that we use
+repeatedly. For a coordinate row \(p\) of the colours on an ordinary
+graph \(A\), put
+\[
+       S(A,p)=\sum_{uv\in E(A)}(p_u+p_v-4p_up_v).
+\]
+Thus an edge with entries \(00\), \(01\) or \(11\) contributes
+\(0\), \(1\) or \(-2\), respectively, in either order. For the same
+labelled coordinate in \(G,H\), with respective rows \(p,q\), the
+projection identity gives \(S(T,p)=S(T',q)\), regardless of the
+numberings of the ordinary vertices. Indeed, summing the chosen
+coordinate over all ordinary vertices in each card is invariant under
+renumbering. In the sum over the deck, the contributions from
+labelled centres agree term by term by the formula for their action
+on colours and the common multiplicities \(M\). For the ordinary
+centres, subtracting \(k\) times the original row sum leaves the
+total change. Each edge contributes the changes from complementing
+at its two ends, namely
+\(p_u(1-2p_v)+p_v(1-2p_u)\) on the \(T\) side. This gives precisely
+the equality asserted above. In particular,
+\begin{equation}\label{eq:active-parity}
+       S(A,p)\equiv\sum_{u:\,p_u=1}\deg_A(u)\pmod 2 .
+\end{equation}
+If the colours have been aligned vertex by vertex, the degree
+parities cannot differ at just two vertices of distinct colours.
+Indeed, some coordinate selects exactly one of the two vertices,
+contradicting \eqref{eq:active-parity}.
+
+For the second observation, let \(e(A)\) count ordinary edges. If the
+centre has ordinary neighbourhood \(X\), the new ordinary edge count is
+\begin{equation}\label{eq:active-edges}
+            e(A)+\binom{|X|}{2}-2e(A[X]).
+\end{equation}
+For an ordinary centre \(u\) we take \(X=N_A(u)\), and for a labelled
+centre we take the support of its coordinate row. We write
+\(F(A)=\sum_{u\in U}e(A*u)\). Equality of decks gives equality of
+the multisets of ordinary edge counts over \emph{all} centres. In
+particular, the difference \(F(T)-F(T')\) must cancel the difference
+of the sums over labelled centres. This comparison requires no
+restriction on how the two kinds of centres are matched.
+
+\subsection{Centres of the same colour}
+
+\begin{lemma}\label{lem:active-same}
+If \(C_x=C_y\) in the common card \(K\), then \(G\cong_R H\).
+\end{lemma}
+
+\begin{proof}
+Write \(a=C_x=C_y\ne 0\). If \(x=y\) the assertion follows at once.
+Suppose \(x\ne y\), and write \(t=J_{xy}\). First interchange \(x,y\)
+in \(K*y\). In both recovered graphs the colours at \(x,y\) are now
+\(a,(1-t)a\), respectively. At a vertex \(u\) outside \(\{x,y\}\)
+the colours differ precisely when \(J_{xu}\ne J_{yu}\), and then
+their difference is \(a\).
+
+If there is no such vertex, the transposition of \(x,y\) preserves
+\(K\) and interchanges the two centres. Otherwise choose a vertex
+\(l\) with colours \(b,b+a\) in the two graphs. After cancelling the
+positions at which the colours agree, equality of multiplicities
+gives a second vertex \(m\) with colour \(b\) in the second graph.
+Its colour in the first graph must be \(b+a\). These two positions
+together account for equal multiplicities on either side, and at
+most one further position remains. A single discrepancy cannot preserve
+the colour multiplicities. Thus the two neighbourhoods differ
+outside \(\{x,y\}\) at exactly \(l,m\). Interchanging \(l,m\) as well
+in the second graph aligns all colours. In what follows \(T=J*x\)
+and \(T'\) is \(J*y\) renumbered by
+\(\pi=(x\,y)(l\,m)\).
+
+\smallskip
+\noindent\emph{Each centre is adjacent to one of \(l,m\).}
+Choose the names so that \(x\) is adjacent to \(l\) and \(y\) to \(m\).
+The equality of the colours at \(l\) after alignment gives
+\(C_l+a=C_m+a\), so \(C_l=C_m\).
+On the four specified vertices \(\pi\) preserves \(J\). If a fifth
+vertex \(w\) occurs, then \(J_{xw}=J_{yw}\). Thus the only pairs on
+which \(J\) and its image under \(\pi\) can differ are \(wl,wm\).
+In particular, \(x\) has the same neighbour set in both graphs. Complementing at \(x\)
+therefore toggles precisely the same pairs in both graphs, giving
+\(T,T'\). Either the graphs agree or both \(wl,wm\) differ. In the
+latter case exactly \(l,m\) change degree parity, although their
+aligned colours are \(b,b+a\). This contradicts
+\eqref{eq:active-parity}. In the former case the aligned colours and
+the equality on \(R\) give the required isomorphism.
+
+\smallskip
+\noindent\emph{One centre is adjacent to both \(l,m\).}
+Interchange the roles of the two graphs if necessary so that \(x\)
+is adjacent to both and \(y\) to neither. The aligned colour at \(l\)
+gives \(C_l+a=C_m\). Put \(L=J_{lm}\), and, if \(w\) exists, put
+\[
+             h=J_{xw}=J_{yw},\qquad P=J_{lw},\qquad Q=J_{mw}.
+\]
+The adjacency indicators in the recovered graphs are as follows,
+with the last two rows omitted when \(k=4\). Here \(\oplus\) denotes
+addition modulo two.
+\[
+\begin{array}{c|cc}
+ \text{pairs} & T & T'\\ \hline
+ xy       & t & t\\
+ xl,xm    & 1,1 & 0,0\\
+ yl,ym    & t,t & 1,1\\
+ lm       & 1-L & L\\
+ xw,yw    & h,h(1-t) & h,h(1-t)\\
+ lw,mw    & P\oplus h,Q\oplus h & Q,P
+\end{array}
+\]
+Indeed, the neighbours of \(x\) in \(J\) are \(l,m\), together with
+\(y\) if \(t=1\) and \(w\) if \(h=1\). The only possible neighbours
+of \(y\) are \(x,w\). Complementing the two induced neighbourhoods
+and applying \(\pi\) on the right gives the table.
+
+Each coordinate row \(p\) of the aligned colours satisfies
+\begin{equation}\label{eq:active-row}
+        p_x=p_l\oplus p_m,\qquad p_y=(1-t)p_x ,
+\end{equation}
+since the colours at \(l,m\) sum to \(a\). Fix one row with
+\(p_l\ne p_m\), which exists since \(a\ne 0\). The two entries in
+the last row of the table either both differ between the graphs or
+both agree. Consequently the degree parities agree at \(x,y\) and
+at \(w\) if present. The parities at \(l,m\) must also agree between
+the graphs, since otherwise both would differ, contrary to
+\eqref{eq:active-parity}. Among the pairs joining \(l\) to \(x,y,m\)
+there are \(3-t\) differences. Thus if \(t=1\) the last row, when
+present, agrees, whereas if \(t=0\) the fifth vertex must exist and
+both entries of the last row differ.
+
+\smallskip
+\noindent\emph{The case \(t=1\).}
+Our chosen row has \(p_x=1,p_y=0\). The edges \(xl,xm\) present only
+in \(T\) contribute \(-2+1=-1\) to \(S(T,p)-S(T',p)\).
+The only other difference is \(lm\), whose contribution when present
+is \(1\). Hence \(L=0\). On \(x,y,l,m\) the graph \(T'\) is a star
+centred at \(y\), and \(T\) is obtained by completing the triangle
+on its leaves \(x,l,m\). Any fifth vertex \(w\) misses \(y\) and is
+adjacent to zero or two leaves, since agreement in the last row
+gives \(h=P\oplus Q\). By \eqref{eq:active-row}, every labelled
+centre selects zero or two leaves and misses \(y\).
+
+With four vertices, each labelled centre toggles at most one pair,
+so it gives at least five ordinary edges on the \(T\) side and at
+most four on the \(T'\) side. In the star \(T'\) each leaf has degree
+one and hence gives three edges, whereas \(y\) adds all three leaf
+pairs. Thus only \(y\) gives at least five edges on this side.
+As \(r\geq2\), this contradicts equality of multiplicities.
+
+If \(w\) is isolated, the ordinary edge counts after complementation
+at \(x,y,l,m,w\), in that order, are
+\[
+            (3,3,3,3,6)\quad\text{and}\quad(3,6,3,3,3).
+\]
+Thus \(F(T)=F(T')=18\). Each labelled centre leaves the difference
+of three triangle edges unchanged or reverses one of them, giving
+a difference of three or one in favour of \(T\). The sums over all
+centres cannot agree.
+
+Finally suppose \(w\) has two neighbours. Then \(T\) has eight edges
+and complementation at \(w\) deletes the edge between these two
+neighbours. The graph \(T'\) has five
+edges. Complementation at \(y\) adds three, at \(w\) or either of its
+neighbours adds one, and at the remaining leaf changes nothing.
+A labelled centre selects at most two vertices unless it selects
+\(w\) and two leaves. With at most two selected vertices the increase
+is at most one. With three selected vertices it toggles three pairs,
+giving an odd change. Thus no card on this side has seven ordinary
+edges, again a contradiction.
+
+\smallskip
+\noindent\emph{The case \(t=0\).}
+In \(J\) the only possible neighbour of \(y\) is \(w\). Since
+\(K*y\) and \(K\) have different zero counts, \(h=1\) and
+\(C_w\in\{0,a\}\). Thus the recovered colour at \(w\) is \(0\) or
+\(a\). Both entries of the last row differ, so \(P=Q\).
+
+The recovered colours at \(x,y\) coincide. Interchange these vertices
+in \(T'\) once more, preserving the alignment. In each graph the
+edges with at least one endpoint outside \(\{l,m,w\}\) are now exactly
+\[
+                         xl,\ xm,\ xw,\ yw .
+\]
+Interchange the graphs if necessary so that \(lm\) belongs to \(T\).
+The two edges \(lw,mw\) are present together in just one graph.
+For our chosen row, \(lm\) contributes \(1\), while \(lw,mw\)
+together contribute \(-1\) if \(p_w=1\) and \(1\) if \(p_w=0\).
+Equality of the projection sums therefore places both edges in
+\(T\) when \(w\) has colour \(a\), and in \(T'\) when it has colour
+zero.
+
+For clarity, \eqref{eq:active-edges} gives the following ordinary
+edge counts in centre order \(x,y,l,m,w\).
+\[
+\begin{array}{c|cc}
+ \text{recovered colour of }w & T & T'\\ \hline
+ a & (4,7,4,4,7) & (7,4,4,4,5)\\
+ 0 & (6,5,4,4,6) & (5,6,5,5,8)
+\end{array}
+\]
+For instance, at \(w\) the first row compares a neighbourhood
+spanning three edges on four vertices with one spanning no edges on
+two vertices. The second row compares a neighbourhood spanning no
+edges on two vertices with one spanning two edges on four vertices.
+For the other entries one can use the following descriptions.
+In the first row \(T\) is a complete graph on \(x,l,m,w\) with \(y\)
+pendant at \(w\), and \(T'\) is a tree. In the second row \(T\)
+consists of the triangle on \(x,l,m\) with the path \(xwy\) attached
+at \(x\). In \(T'\), each of \(l,m\) has the adjacent pair \(x,w\)
+as its neighbourhood, and \(x\) has three neighbours spanning two
+edges.
+
+In the first row \(F(T)=26>24=F(T')\). The colours at \(l,m,w\)
+sum to zero, so a labelled centre selects zero or two of them.
+The three edges of the triangle in \(T\) therefore give a surplus
+of three or one after each labelled complementation. In the second
+row \(F(T')=29>25=F(T)\). Now a labelled centre never selects \(w\).
+For any coordinate row \(q\), the surplus in favour of \(T'\)
+after the labelled complementation is \(1+2q_lq_m\), since only
+\(lm\) among the three differing pairs can be toggled. In both rows
+the total ordinary edge counts over all centres are unequal.
+This completes the proof.
+\end{proof}
+
+\subsection{Centres of different colours}
+
+Assume henceforth, towards a contradiction, that \(G\not\cong_R H\)
+and that there is an active centre. Lemma~\ref{lem:active-same}
+applies to every pair of matching active cards. The following
+restrictions will consequently be available even when we move from
+the original pair of centres to a new active centre.
+
+\begin{lemma}\label{lem:active-counts}
+In any pair of matching active cards the two centre colours are
+distinct unit vectors \(a=e_i\), \(b=e_j\). Put \(c=a+b\).
+If \(D\) is the common change of colour multiplicities from the
+respective graphs to these cards and \(s=D(0)\), then
+\[
+     |s|=1,\qquad
+     (D(0),D(a),D(b),D(c))=(s,-s,-s,s),
+\]
+and \(D(v)=0\) for every \(v\notin\{0,a,b,c\}\).
+In particular, in either graph every active centre has a unit colour,
+and no single colour loses more than one occurrence at such a centre.
+\end{lemma}
+
+\begin{proof}
+A centre retains its own colour. The two centre colours \(a,b\)
+are nonzero and are distinct by Lemma~\ref{lem:active-same}.
+Local complementation at an ordinary centre toggles on \(R\) exactly
+the pairs in the support of its colour. The initial graphs agree on
+\(R\), and so do the matching cards. Hence these two sets of pairs
+are the same. If nonempty, their endpoints recover both supports,
+contrary to \(a\ne b\). Each support therefore has size one.
+
+The initial multiplicities \(M\) and the final multiplicities \(M+D\)
+are common to both sides. A neighbour of colour \(v\) moves to
+\(v+a\) at the first centre. Each such move contributes opposite
+increments at the two colours interchanged by translation by \(a\).
+Using the second centre as well gives
+\[
+           D(v+a)=-D(v),\qquad D(v+b)=-D(v).
+\]
+This proves the displayed pattern on the four colours, and
+\(D(v+c)=D(v)\) for all \(v\). Both \(a,b\) occur before and after
+the moves, since the corresponding centres retain their colours.
+For \(s>0\) it follows that \(M(a),M(b)\geq 1+s\). For \(s<0\) we
+have \(M(0),M(c)\geq -s\) in addition to \(M(a),M(b)\geq 1\).
+In either case at least \(2+2|s|\) vertices have colours in
+\(\{0,a,b,c\}\). Since \(s\ne 0\) and \(k\leq 5\), we obtain
+\(|s|=1\), leaving at most one vertex outside these colours.
+
+For \(v\) outside the four colours, \(v+c\) is also outside and
+differs from \(v\). A negative value of \(D(v)=D(v+c)\) would require
+two vertices outside, which is impossible. Applying the resulting
+nonnegativity to \(v+a\) as well gives \(D(v)=0\). Finally, every
+active card has a match in the other deck, so the conclusions apply
+to each active centre.
+\end{proof}
+
+Fix the common card \(K\) again, with \(C_x=a=e_i\), \(C_y=b=e_j\)
+and \(c=a+b\). Use the numbering of \(K\) on both sides, so
+\(T=J*x\) and \(T'=J*y\). Each of the two moves from \(K\) back to
+a recovered graph has multiplicity change \(-D\). In particular,
+the two colours whose multiplicities decrease on recovery are either
+\(a,b\) or \(0,c\).
+
+\begin{lemma}\label{lem:active-degrees}
+Both \(x\) and \(y\) have degree two in \(J\). For each of them the
+colours of its two neighbours in \(J\) form one of the pairs
+\(\{a,b\}\), \(\{0,c\}\).
+\end{lemma}
+
+\begin{proof}
+Take the \(i\)th coordinate row \(p\) on \(K\), so \(p_x=1,p_y=0\).
+In \(K*y\) this row is unchanged. In \(K*x\) it becomes a row \(p'\)
+obtained by reversing precisely the entries on \(N_J(x)\). Equality
+of the recovered colour multiplicities gives
+\[
+     0=\sum_{u\in U}(p'_u-p_u)
+        =\deg_J(x)-2\sum_{u\in N_J(x)}p_u .
+\]
+The degree is even and positive, since a centre with no ordinary
+neighbour would preserve every colour. Hence it is two or four.
+Interchanging the centres and using coordinate \(j\) gives the same
+conclusion for \(y\). Whenever one of the degrees is two, each of
+the two colours lost on recovery must occur on a neighbour of the
+corresponding centre. This proves the assertion about colours in
+that case.
+
+Suppose by symmetry that \(x\) has degree four. Then \(k=5\) and
+the other vertices besides \(x,y\) may be named \(l,m,w\) with
+\(p_l=0\), \(p_m=p_w=1\), since exactly two neighbours of \(x\)
+have entry one. If \(y\) has degree two, one of its neighbours is
+\(x\) of colour \(a\), so the other must have colour \(b\) and must
+be \(l\). Set
+\[
+                    L=J_{lm},\qquad P=J_{lw},\qquad Q=J_{mw}.
+\]
+The supports of \(p'\) and \(p\) are \(\{x,y,l\}\) and
+\(\{x,m,w\}\), respectively. We compare \(S(T,p')\) and \(S(T',p)\)
+by separating the edges incident with \(x\) or \(y\) from the three
+remaining pairs. In each group the two columns give the respective
+contributions.
+\[
+\begin{array}{c|rr|cc}
+ &\multicolumn{2}{c|}{\text{incident with }x\text{ or }y}
+ &\multicolumn{2}{c}{lm,lw,mw}\\
+ \deg_J(y)&T&T'&T&T'\\ \hline
+ 4&-2&3&2-L-P&2-L-P-2(1-Q)\\
+ 2&0&-3&2-L-P&L+P-2Q
+\end{array}
+\]
+Indeed, when \(y\) has degree four the first group consists of the
+four edges at \(x\) in \(T\) and the four at \(y\) in \(T'\).
+Their contributions are \(-2-2+1+1\) and \(1+0+1+1\).
+When \(y\) has degree two, \(T\) also has \(ym,yw\), each contributing
+one. In \(T'\) the edge \(xl\) disappears, leaving \(xy,yl,xm,xw\)
+with contributions \(1,0,-2,-2\). All three remaining pairs are
+toggled at \(x\), and they are toggled at \(y\) precisely when its
+degree is four. Thus
+\[
+ S(T,p')-S(T',p)=
+ \begin{cases}
+       -3-2Q,&\deg_J(y)=4,\\
+       5-2L-2P+2Q,&\deg_J(y)=2.
+ \end{cases}
+\]
+The first expression is negative and the second is at least one,
+contradicting equality of the projection sums.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:active}]
+Suppose again that the two graphs are nonisomorphic.
+Lemma~\ref{lem:active-degrees} gives two centres of degree two in \(J\).
+For each centre, the colours of its two neighbours sum to \(c\).
+We distinguish the possible intersections of the two neighbourhoods.
+
+\smallskip
+\noindent\emph{Adjacent centres.}
+If \(xy\) is an edge, then \(x\) already has a neighbour of colour
+\(b\), so its other neighbour \(l\) has colour \(a\). Likewise the
+other neighbour \(m\) of \(y\) has colour \(b\).
+In particular, \(l\ne m\). Passing to \(K*x\) adds \(yl\) as the
+only change to the ordinary edges, and gives \(y\) colour \(c\).
+Its ordinary neighbours are now \(x,l,m\) with colours \(a,0,b\).
+Complementing at \(y\) changes these to \(b,c,a\), decreasing the
+zero count by one. Thus \(G=K*x\) has an active centre of colour
+\(c=e_i+e_j\), contrary to Lemma~\ref{lem:active-counts}.
+
+\smallskip
+\noindent\emph{Equal neighbourhoods.}
+Suppose \(N_J(x)=N_J(y)=\{l,m\}\). Both recoveries toggle precisely
+\(lm\) among the ordinary pairs, so \(T=T'\). Since \(C_l+C_m=a+b\),
+\[
+                 C_l+a=C_m+b,\qquad C_m+a=C_l+b.
+\]
+Consequently interchanging \(l,m\) in the second graph aligns the
+colours, and the aligned colours at these two vertices differ.
+Both centres are adjacent to both vertices. The transposition can
+therefore change ordinary edges only if there is a fifth vertex
+\(w\) adjacent to exactly one of \(l,m\). It then changes both
+\(wl,wm\), so exactly \(l,m\) change degree parity. This contradicts
+\eqref{eq:active-parity}. Hence the transposition preserves the
+ordinary graph and aligns the colours, giving \(G\cong_R H\),
+contrary to our assumption.
+
+\smallskip
+\noindent\emph{Exactly one common neighbour.}
+The centres are now nonadjacent. Their two distinct neighbourhoods
+are two-element subsets of the at most three remaining vertices.
+They must meet in one vertex, so \(k=5\) and we may write
+\[
+                N_J(x)=\{l,m\},\qquad N_J(y)=\{w,m\}.
+\]
+Again put \(L=J_{lm},P=J_{lw},Q=J_{mw}\), and use the \(i\)th
+coordinate row \(p\) of \(K\). Since
+\(C_l+C_m=C_w+C_m=a+b\), we have \(p_l=p_w=1-p_m\).
+The row \(p'\) of \(K*x\) differs from \(p\) at \(l,m\), and that
+of \(K*y\) is \(p\). Among ordinary pairs the two recoveries toggle
+\(lm\) and \(mw\), respectively.
+
+The contributions to \(S(T,p')-S(T',p)\) are
+\[
+ \begin{array}{c|rr|ccc}
+ p_m & xl,xm & yw,ym & lm & lw & mw\\ \hline
+ 0&0& 1&1-2L&3P&-1-Q\\
+ 1&0&-1&1-2L&P&-1+Q
+ \end{array}
+\]
+To see this, the entries at \(l,m\) are interchanged, so the total
+at \(x\) is unchanged, and the change at \(y\) is \(1-2p_m\).
+The entries on \(lm\) are unequal in both rows. On \(lw\) they
+become unequal from two equal entries, giving the change \(3P\)
+or \(P\). On \(mw\) the contribution before subtraction is
+\(-2Q\) or \(0\) on the \(T\) side, and \(1-Q\) on the \(T'\) side.
+Thus the vanishing of the difference gives
+\[
+ \begin{cases}
+     1-2L+3P-Q=0,&p_m=0,\\
+     -1-2L+P+Q=0,&p_m=1.
+ \end{cases}
+\]
+In the first equation \(P=1\) would make the left side at least one.
+Thus \(P=0\) and \(2L+Q=1\), forcing \(L=0,Q=1\).
+In the second equation \(P+Q\leq 2\) forces \(L=0\).
+In particular \(L=0\) always, and \(Q=0\) implies \(p_m=1\).
+
+Interchanging \(x,y\) and \(l,w\) and using coordinate \(j\) now
+gives \(Q=0\), with \(L=0\) implying that the \(j\)th entry of
+\(C_m\) is one. Both the \(i\)th and \(j\)th entries of \(C_m\) are
+therefore one. The two possible neighbour colour pairs in
+Lemma~\ref{lem:active-degrees} force \(C_m=c\) and \(C_l=C_w=0\).
+
+In \(G=K*x\), vertex \(m\) has colour \(b\). Its ordinary neighbours
+are exactly \(x,l,y\), since \(lm\) has been added and \(mw\) is
+absent. Their colours are \(a,a,b\). Complementing at \(m\) changes
+these colours to \(c,c,0\), increasing the zero count by one while
+decreasing the multiplicity of \(a\) by two. This contradicts
+Lemma~\ref{lem:active-counts}, applied to the active centre \(m\)
+of \(G\). All possibilities have been excluded.
+\end{proof}
+
+It remains to consider pairs of graphs in which every card has
+exactly \(M(0)\) vertices of colour zero.
+
+\section{Cards with a constant number of zero vertices}\label{sec:stable}
+
+By Proposition~\ref{prop:active} we may assume that $D_u(0)=0$
+for every ordinary centre in both graphs. Equation~\eqref{eq:translation}
+then gives the local identity
+\begin{equation}\label{eq:stable}
+ n_T(u,0)=n_T(u,c_u)\qquad (u\in U\setminus Z)
+\end{equation}
+and its counterpart in $T'$. Put $z=|Z|$.
+
+\subsection{Separating the zero vertices}
+Suppose that no edge of $T$ joins $Z$ to its complement. By
+\eqref{eq:stable}, each nonzero colour class is independent. On every
+card the zero set is still $Z$, since a nonzero centre has no neighbour
+of colour zero or of its own colour. There is still no edge across this
+partition. Conversely, if there is such an edge, a card centred at any
+labelled vertex preserves it and preserves the partition. Thus the
+two graphs agree as to whether there is a crossing edge.
+
+In the separated case restrict each card to its zero vertices.
+For $Q=T[Z]$ the resulting multiset is
+\[
+ D_{\emptyset}(Q)+(r+k-z)[Q],
+\]
+where $[Q]$ is the unlabelled isomorphism class. By
+Lemma~\ref{lem:padded} below this determines $Q$, since $r+k-z\ge2$.
+Next restrict to the nonzero vertices. The $z$ discarded centres
+supply $z$ additional copies of the original coloured graph.
+Equivalently, add $z$ isolated labelled vertices to the remaining
+problem, extending every colour and every old labelled column by
+zero coordinates. This gives precisely the same coloured cards with
+the same multiplicities. Section~\ref{sec:proper} will recover this
+properly coloured part. The two isomorphisms then combine.
+
+For the rest of this section assume a crossing edge is present.
+By~\eqref{eq:stable}, a nonzero endpoint has a neighbour of its own
+colour. Hence there are at least two nonzero vertices and $1\le z\le3$.
+
+\subsection{A unique zero vertex}
+
+Call an ordinary vertex of colour zero a \emph{zero vertex}. Suppose first
+that \(Z=\{o\}\). In each of \(T,T'\), a vertex of nonzero colour has
+exactly one neighbour of its own colour if it is adjacent to \(o\), and
+none otherwise. Thus the edges within the nonzero colour classes form a
+matching, and their endpoints constitute the entire neighbourhood of
+\(o\). The matching is nonempty by the assumption that there is an edge
+from \(Z\) to \(U\setminus Z\).
+
+\begin{lemma}\label{lem:zero-centre}
+Let \(xy\) be an edge of this matching in \(T\), with
+\(c_x=c_y=a\), and let \(K\) be the card of \(G\) centred at \(x\).
+No card of \(H\) centred at a labelled vertex can match \(K\).
+Suppose a card of \(H\) centred at an ordinary vertex \(u\) matches
+\(K\). If \(c_u=a\), or if the zero vertex of \(K\) has ordinary degree
+one, then the matching isomorphism sends \(x\) to \(u\).
+In particular, \(G\) and \(H\) are isomorphic by an isomorphism fixing
+\(R\) pointwise.
+\end{lemma}
+
+\begin{proof}
+The zero vertex of \(K\) is \(y\), and its only neighbour of colour \(a\)
+is \(x\). Indeed, the edge \(xy\) survives. The old zero vertex \(o\)
+acquires colour \(a\), but the edge \(oy\) disappears. Every other
+vertex of colour \(a\) in the card already had that colour and was
+nonadjacent to \(x\). It was nonadjacent to \(y\) by the matching
+property, and this adjacency has not changed.
+
+A labelled centre preserves the zero vertex and all its incident
+edges. The neighbours of the zero vertex occur in pairs of the same
+colour, and each pair still has equal colours after complementation. Thus every colour occurring in
+the neighbourhood occurs at least twice. This rules out a labelled
+centre.
+
+Let \(x',y'\) be the images of \(x,y\) on the matching card centred at
+\(u\). If \(u\) is adjacent to \(y'\), then \(u=x'\) whenever \(y'\)
+has degree one. The same conclusion holds if \(c_u=a\), since \(u\)
+retains its colour and \(x'\) is the unique neighbour of \(y'\) of that
+colour.
+
+Suppose instead that \(u\) is nonadjacent to \(y'\). Then \(y'\) was
+already the zero vertex in \(H\), and its neighbourhood is unchanged.
+It has at least two neighbours, so it remains to consider \(c_u=a\).
+The vertex \(x'\) was a neighbour of the old zero vertex and hence had
+nonzero colour. If it were adjacent to \(u\), its new colour \(a\)
+would imply that its old colour was zero. Thus it was nonadjacent to
+\(u\) and had colour \(a\) originally. Its partner in the matching of
+\(T'\) is also nonadjacent to \(u\), since otherwise \(u\) would have a
+neighbour of its own colour and hence be adjacent to \(y'\). Both
+partners therefore retain colour \(a\), contradicting uniqueness.
+In all admissible cases the centres correspond. Complementing again at
+the corresponding centres gives the required isomorphism.
+\end{proof}
+
+We now find an endpoint to which Lemma~\ref{lem:zero-centre} applies.
+Fix a matching edge \(xy\) of colour \(a\). For \(i\in\{x,y\}\), let
+\(B_i\) be the set of its ordinary neighbours whose colours lie outside
+\(\{0,a\}\). On the card centred at \(x\) the ordinary neighbourhood of
+the new zero vertex \(y\) is
+\[
+                 \{x\}\cup(B_x\mathbin{\triangle}B_y).
+\]
+Indeed, the edge to \(o\) disappears, and for every vertex of colour
+outside \(\{0,a\}\) adjacency to \(y\) is reversed exactly when it is
+adjacent to \(x\). No further vertex of colour \(a\) was adjacent to
+either endpoint. Thus if \(B_x=B_y\), the lemma applies by the degree
+condition.
+
+Suppose at most two nonzero colours occur and \(B_x\ne B_y\).
+Interchanging the endpoints if necessary, take \(B_x\ne\emptyset\)
+and let \(b\) be the other nonzero colour. Complementation at \(x\)
+strictly decreases the multiplicity of \(b\). Each vertex in \(B_x\)
+changes from \(b\) to \(a+b\), and the original colour \(a+b\) is absent.
+By the lemma a matching centre in \(H\) is ordinary. A zero vertex as centre would
+preserve every colour. A centre of colour \(b\) would preserve the
+multiplicity of \(b\), since it has equally many zero neighbours and
+neighbours of its own colour. The matching centre must therefore have
+colour \(a\). This proves the assertion for at most two nonzero colours,
+without any bound on the number of ordinary vertices once the stated
+colour data and balance conditions are given.
+
+Suppose at least three nonzero colours occur. The bound \(k\le5\)
+forces \(U=\{o,x,y,s,t\}\), where \(c_s,c_t,a\) are pairwise distinct
+and nonzero. In both graphs the only possible matching edge is \(xy\),
+so \(o\) has precisely the two neighbours \(x,y\).
+If one of \(B_x,B_y\), say \(B_x\), is a singleton of colour \(b\),
+then
+\[
+                     D_x=[a+b]-[b].
+\]
+Here \([d]\) denotes the unit vector at colour \(d\) in the group of
+integer-valued functions on the colours. The contributions of \(o,y\)
+cancel. For a matching ordinary centre of colour \(d\) in \(H\), the
+same change of multiplicities must change sign under translation by
+\(d\). Consequently \(b+d\) is its unique positive coordinate \(a+b\),
+and \(d=a\). This argument allows \(a+b\) to occur in the original
+colouring.
+
+We may now assume that each of \(B_x,B_y\) is either empty or
+\(\{s,t\}\). Equality has already been handled. If they differ, the
+new zero vertex on the card centred at \(x\) has three neighbours.
+A matching ordinary centre of colour different from \(a\) would be
+nonadjacent to \(o\) in \(T'\). This includes the possibility that the
+centre is \(o\) itself. The unique zero vertex would then remain \(o\)
+with its original two neighbours, which is impossible. Another
+application of Lemma~\ref{lem:zero-centre} completes the case
+\(|Z|=1\).
+
+\subsection{Two zero vertices}
+
+We first dispose of a configuration that also arises when \(|Z|=3\).
+
+\begin{lemma}\label{lem:zero-pair}
+Under the balance and incidence assumptions of this section, if exactly
+two ordinary vertices have nonzero colour, then the deck determines
+\(T\) up to a colour-preserving isomorphism, for any size of \(Z\).
+\end{lemma}
+
+\begin{proof}
+Write \(x,y\) for the two vertices. Since at least one of them has a
+zero neighbour, they have the same nonzero colour \(a\) and are adjacent.
+Each has exactly one zero neighbour. Choose a labelled vertex at whose
+coordinate \(a\) has value one. Complementation there deletes \(xy\)
+and changes no other ordinary edge. The two nonzero vertices of the
+resulting card are nonadjacent and both have ordinary degree one.
+
+Consider a matching card in the other graph. If its centre has nonzero
+colour, that centre and its original zero neighbour have nonzero colour
+on the card and remain adjacent, a contradiction. A labelled centre
+must delete the edge between the two nonzero vertices and can change
+no other ordinary edge. A centre of colour zero must be adjacent to both nonzero
+vertices in order to delete their edge. If it also has a zero neighbour,
+then each nonzero vertex acquires that neighbour in addition to
+retaining the centre as a neighbour, contradicting the degree condition.
+Thus a centre of colour zero, too, deletes only the edge between the nonzero
+vertices.
+
+In both possibilities the partition into zero and nonzero vertices is
+unchanged. Restoring the edge between the two nonzero vertices on
+each side yields an isomorphism of the original ordinary graphs.
+It preserves the original colours, since the only nonzero colour in
+each graph is \(a\).
+\end{proof}
+
+Now let \(Z=\{z,w\}\). By the lemma and \(k\le5\), we need only consider
+three nonzero vertices. For each card \(K\), let \(T_K\) be its
+ordinary graph and \(Z_K\) its set of zero vertices. Define two
+statistics, summing over all cards with multiplicity, by
+\[
+ E_0=\sum_K e(T_K[Z_K]),\qquad
+ S=\sum_K\sum_{i\in Z_K}\deg_{T_K}(i).
+\]
+Let \(\epsilon\) be the indicator of \(zw\in E(T)\). All \(r\) labelled
+centres and both zero centres preserve the zero pair and its edge
+indicator. The other three cards have exactly two zero vertices each.
+Since \(r\ge2\), we have
+\[
+                       \epsilon=1\quad\Longleftrightarrow\quad E_0\ge4 .
+\]
+At least two nonzero vertices of the same colour are adjacent. There
+are therefore two possible patterns of nonzero colours.
+
+\paragraph{Two nonzero colours.}
+Let \(v,x\) have colour \(a\) and \(y\) have colour \(b\ne a\).
+The vertex \(y\) has no zero neighbour, while \(v,x\) are adjacent
+and each has exactly one zero neighbour. Let \(q\) be the number of
+neighbours of \(y\) in \(\{v,x\}\). The sum of the multiplicities of
+\(a\) over the ordinary-centred cards is \(2k-q\). Indeed, zero centres
+leave the colours unchanged, the centres \(v,x\) preserve the
+multiplicity of \(a\), and the centre \(y\) changes \(q\) vertices from
+\(a\) to \(a+b\) with none changing in the reverse direction. The
+labelled-centre contributions to this sum over the entire deck are
+known from the aligned data. Thus \(q\) is determined, and we may
+match the neighbours of \(y\) by ordering \(v,x\) suitably in each
+graph.
+
+Name the zero vertices so that \(v\) is adjacent to \(z\). Put
+\(\lambda=1\) if \(x\) is also adjacent to \(z\), and \(\lambda=0\)
+otherwise. On the card centred at \(v\), the zero vertices are \(x,w\).
+As \(w\) is nonadjacent to \(v\), their edge indicator is
+\(1-\lambda\). The same indicator occurs for the centre \(x\), while
+\(y\) preserves the original zero pair and its edge. We obtain
+\[
+                   E_0=(r+3)\epsilon+2(1-\lambda).
+\]
+This determines \(\lambda\) and hence every remaining adjacency in
+the chosen ordering.
+
+\paragraph{One nonzero colour.}
+Write \(a\) for this colour and \(m\) for the number of edges among
+the three vertices of colour \(a\). Their induced graph consists of
+one edge and an isolated vertex, a path, or a triangle, according as
+\(m=1,2,3\). A vertex of degree \(j\) in this induced graph has exactly
+\(j\) zero neighbours. When \(m=1\) or \(2\), put \(\lambda=1\) if the
+two vertices of induced degree one have the same zero neighbour, and
+\(\lambda=0\) otherwise. Up to the ordering of the zero vertices and
+of the two vertices of induced degree one, these data and \(\epsilon\)
+specify the whole coloured graph.
+
+Let \(S_0,S_a\) be the contributions to \(S\) from centres of colours
+zero and \(a\), respectively, and let \(E_a\) be the contribution of
+the latter to \(E_0\). There are \(2m\) edges between the colour classes.
+A labelled centre preserves all edges incident with a zero vertex, so
+\[
+ E_0=(r+2)\epsilon+E_a,\qquad
+ S=r(2\epsilon+2m)+S_0+S_a .
+\]
+Let \(t\) be the number of common neighbours of \(z,w\).
+Complementation at \(z\) changes the degree of \(w\) only when
+\(\epsilon=1\). In that event the change is the number of nonzero
+neighbours of \(z\) minus \(2t\). Adding the two zero-centre
+contributions gives \(S_0=4\epsilon+4m+\epsilon(2m-4t)\).
+Together the contributions are
+\[
+\begin{array}{c|c|c|c|c}
+ m&t&S_0&S_a&E_a\\ \hline
+ 1&0&4+6\epsilon&10+4\epsilon-6\lambda&2-2\lambda+\epsilon\\
+ 2&1&8+4\epsilon&16+2\epsilon-2\lambda&3\\
+ 3&3&12-2\epsilon&6&0
+\end{array}
+\]
+
+For \(m=1\) the isolated vertex of colour \(a\) contributes
+\(2+2\epsilon\) to \(S_a\) and \(\epsilon\) to \(E_a\).
+Complementation at either endpoint of the edge makes the other
+endpoint a zero vertex of degree \(3-2\lambda\). The old zero vertex
+that retains colour zero has degree \(1-\lambda+\epsilon\), and the
+edge between the two has indicator \(1-\lambda\).
+For \(m=2\), complementing at the middle vertex makes the two endpoints
+adjacent zero vertices of degree three. Complementing at either endpoint
+makes the middle vertex a zero vertex of degree three, adjacent to the
+remaining zero vertex of degree \(2-\lambda+\epsilon\).
+For \(m=3\), complementing at any vertex of colour \(a\) makes the other
+two zero vertices, each adjacent only to the centre. This proves the
+last two columns.
+
+Subtracting \(2r\epsilon+10\epsilon\) from \(S\) gives, in order,
+\[
+ 2r+14-6\lambda,\qquad
+ 4r+24-2\lambda-4\epsilon,\qquad
+ 6r+18-12\epsilon .
+\]
+The second expression exceeds the first by at least \(2r+4\) even if
+their values of \(\lambda\) differ. The third row has \(E_a=0\), which
+excludes the second row. If the first row also has \(E_a=0\), then
+\(\epsilon=0\) and \(\lambda=1\), giving \(2r+8\) in place of the
+third row's \(6r+18\). Hence \(m\) is determined. In either of the
+first two rows the degree statistic also determines \(\lambda\).
+This completes the reconstruction.
+
+\subsection{Three zero vertices}
+
+An edge between the two parts forces at least two nonzero vertices,
+so \(|Z|=3\) and \(k\le5\) imply that there are exactly two.
+Lemma~\ref{lem:zero-pair} applies. Since a larger zero set would leave
+at most one nonzero vertex, this exhausts the cases with an edge
+between \(Z\) and its complement.
+
+\section{Proper colourings without zero}\label{sec:proper}
+
+We now have two ordinary graphs $T,T'$ on $k\le5$ vertices with the
+same colouring. The colours are nonzero, and each colour class is
+independent in both graphs. In this section we write $C_u$ for $c_u$.
+The labelled subgraph is fixed and known, including any isolated labels
+added in Section~\ref{sec:stable}.
+The available data are the equal multisets of coloured ordinary
+graphs obtained from all cards, including the contributions of the
+labelled centres described in Section~\ref{sec:counts}.
+
+Let $\mathcal C$ be the set of colours that occur. Three distinct members
+$a,b,c$ of $\mathcal C$ form a \emph{line} if $a+b=c$. Two distinct lines meet
+in at most one colour, so if there are two they use all five vertices.
+Writing them as $\{a,b,c\}$ and $\{a,d,e\}$, we have $a=b+c=d+e$.
+A third line would have to contain two members of one of these lines,
+which would determine the same line. Thus there are at most two.
+
+\subsection{No line}\label{sec:noline}
+
+\begin{lemma}\label{lem:links}
+If $\mathcal C$ contains no line, the number $m_{ab}$ of edges joining any
+two distinct colour classes $a,b$ is determined by the coloured cards
+together with the original colour multiplicities and the labelled subgraph.
+\end{lemma}
+\begin{proof}
+For $a\in \mathcal C$, formula~\eqref{eq:flow} gives
+$-\mathcal L(a)=\sum_{b\ne a}m_{ab}$, since no pair of distinct colours sums to
+$a$. For $d\notin \mathcal C$, the coefficient $\mathcal L(d)/2$ is the sum of $m_{ab}$
+over unordered pairs with $a+b=d$. Two different pairs with the same
+sum must be disjoint. Their four colours have sum zero. There is at most
+one such four-element set, since two different ones in a set of size
+at most five would have three common elements, forcing the fourth
+elements to coincide.
+
+Only pairs within that four-element set can remain undetermined.
+Number its colours $1,2,3,4$. The differences between two solutions
+on opposite pairs $12,34$, then $13,24$, then $14,23$ have the form
+$(x,-x),(y,-y),(z,-z)$. The four prescribed degree sums give
+\[
+ x+y+z=x-y-z=-x+y-z=-x-y+z=0 .
+\]
+Adding the first expression to each of the other three gives
+$2x=2y=2z=0$ over the integers.
+\end{proof}
+
+\begin{proposition}\label{prop:noline}
+If $\mathcal C$ contains no line, $T$ and $T'$ are colour-preservingly
+isomorphic.
+\end{proposition}
+\begin{proof}
+For every $b\in \mathcal C$ we have $-D_u(b)=n_T(u,b)$.
+Indeed, no changed colour is in $\mathcal C$, since the colouring is proper
+and $\mathcal C$ is line-free. Thus the negative coefficients record the
+multiset of neighbour colours of an ordinary centre, even though
+they need not identify its own colour.
+
+If every colour occurs once, Lemma~\ref{lem:links} determines all
+edges. Suppose just one colour occurs more than once. For a singleton
+class $\{u\}$, the numbers $m_{C_u b}$ give the full list of neighbour
+colours at $u$, hence also the whole vector $D_u$ by~\eqref{eq:delta}.
+Remove these vectors, with multiplicity, from the common multiset.
+For each remaining vector its negative coefficients now specify the
+neighbours individually, since they all belong to singleton classes.
+Matching equal vectors within the repeated class gives an isomorphism.
+
+If at least two colours repeat, there are at most three colours.
+For each nonisolated centre choose $b$ with $D_u(b)<0$. There is a
+positive coefficient at $b+C_u$. Among the colours that occur,
+all sums of distinct pairs are different, because a collision would
+require four colours. Each positive coefficient therefore identifies
+its unordered pair, and the unique such pair containing $b$ gives
+$C_u$. Isolated vertices can be assigned to their classes by subtracting
+the numbers already identified from the known multiplicities. We can
+therefore match vertices within each colour class with equal numbers
+of neighbours in every colour class.
+
+If there are just two classes, one of them has size two. Write the
+bipartite adjacency matrix with this class as its rows. The columns
+of sums zero and two are fixed. The row sums give the numbers of
+columns of each of the two remaining types. Permuting the columns
+and, if necessary, the rows gives an isomorphism.
+
+Three colours require class sizes $2,2,1$. Let $\{w\}$ be the
+singleton class. Having matched neighbour counts, we have matched
+every edge incident with $w$. The remaining $2$ by $2$ matrix has
+fixed row and column sums. A difference in one entry forces opposite
+differences in the other entries of its row and column, and the same
+difference in the diagonally opposite entry. Thus the only ambiguity
+is between the two perfect matchings. If $w$ sees both or neither
+vertex of one doubleton, interchanging that doubleton resolves the
+ambiguity. Otherwise $w$ sees exactly one vertex in each doubleton.
+Exactly one matching completes a triangle through $w$, and no other
+triangle is possible. The two graphs have equal degree sequences and
+equal edge counts between each pair of colour classes. They must have
+the same $F$ by~\eqref{eq:flip}, whereas~\eqref{eq:F} gives a difference
+of six. This excludes the last ambiguity.
+\end{proof}
+
+\subsection{Three colours on a line}\label{sec:lines}
+
+We now treat the case in which the set of colours contains a line.
+Throughout Subsections~\ref{sec:lines}--\ref{sec:lines-two}, the graphs
+$T,T'$ on $U$ have the same proper colouring $u\mapsto C_u$ by non-zero
+vectors of $\mathbb F_2^R$, and $k=|U|\leq 5$. We assume equality of
+the two multisets of coloured ordinary graphs obtained from all the
+cards. Thus the sum of any colour-preserving isomorphism invariant over
+the cards is the same for both graphs. A labelled centre $i$ selects
+$S_i=\{x:C_x(i)=1\}$, toggles all pairs in $S_i$ and adds $z_i$ to
+the colours of the selected vertices. We use only the fact that each labelled colour action is the same on the
+two sides. Thus the argument also works with arbitrary common vectors $z_i$.
+
+Write $T_{uv}$ for the indicator of the edge $uv$. At an ordinary
+centre $u$, the card has ordinary graph $T*u$ and colours
+$C^{(u)}_x=C_x+T_{ux}C_u$. With $[w]$ denoting the basis vector
+at colour $w$, we have
+\[
+ D_u=\sum_{x\sim_T u}([C_x+C_u]-[C_x]),\qquad
+ \sum_{u\in U}D_u
+ =\sum_{ux\in E(T)}(2[C_x+C_u]-[C_x]-[C_u]).
+\]
+A prime will denote the corresponding quantity for $T'$. The multiset
+of the $D_u$ is the same on both sides, since the labelled centres
+contribute identical colour multiplicities and we can cancel these before
+subtracting the original multiplicity vector $M$. This cancellation
+does not identify the centre of any individual card.
+
+Put $n_T(u,w)=|\{x\sim_T u:C_x=w\}|$. Then
+\[
+ D_u(w)=n_T(u,w+C_u)-n_T(u,w)=-D_u(w+C_u).
+\]
+In particular $D_u(C_u)=0$ by properness and the exclusion of zero
+colours. Whenever the vertices can be matched within their colour classes
+so that $D'_u=D_u$ for all $u$, we may reindex $T'$ accordingly and use
+\begin{equation}\label{eq:lines-balance}
+ n_{T'}(u,w)-n_T(u,w)
+ =n_{T'}(u,w+C_u)-n_T(u,w+C_u).
+\end{equation}
+Such a reindexing preserves the multiset of coloured cards.
+
+We shall also use the edge counts
+\begin{align*}
+ F(T)&=\sum_{u\in U}e(T*u)
+      =k e(T)+B(T)-6\tau(T),&
+ B(T)&=\sum_{x\in U}\binom{\deg_T(x)}2,\\
+ e_i(T)&=e(T)+\binom{|S_i|}2-2e(T[S_i]),
+\end{align*}
+where $\tau(T)$ counts triangles and $e_i(T)$ counts ordinary edges
+on the card with labelled centre $i$. In the first identity, each edge
+inside the neighbourhood of a centre contributes a correction of $-2$,
+and each triangle supplies three such incidences. The hypotheses give
+equality of $F(T)+\sum_{i\in R}e_i(T)$ and its primed counterpart.
+
+We first prove a lemma which applies even in the presence of other
+colours or a second line. For a subspace $\Pi$ of the colour space
+and a card with colouring $K$ and ordinary graph $Q$, put
+\begin{equation}\label{eq:lines-outdegree}
+ J_\Pi(K,Q)=\sum_{v:\,K_v\notin\Pi}\deg_Q(v),\qquad
+ \mathcal J_\Pi(T)=\sum_{u\in U}J_\Pi(C^{(u)},T*u).
+\end{equation}
+The subspace is fixed throughout the comparison. Membership is tested
+using the colours \emph{on the card}. In particular, $J_\Pi$ is an
+invariant of the coloured card even when its centre is unknown.
+
+\begin{lemma}\label{lem:lines-triangle}
+Let $P=\{x_1,x_2,x_3\}$ have colours $a,b,c$ with $a+b=c$.
+If $T$ and $T'$ agree on every pair with at least one end outside $P$,
+then $T=T'$.
+\end{lemma}
+
+\begin{proof}
+Let $i,j,h$ be the differences $T'_{uv}-T_{uv}$ for the pairs
+$x_1x_2,x_1x_3,x_2x_3$, respectively. Comparing the coefficients at
+$b,c$ in the sums of the colour changes gives
+$2j-i-h=2i-j-h=0$. Thus $i=j=h$. If this common value is non-zero,
+interchange the graphs if necessary so that $P$ is independent in $T$
+and induces a triangle in $T'$.
+
+For $y\notin P$ write $t_y=|N_T(y)\cap P|$. The number of new triangles
+is $1+\sum_{y\notin P}\binom{t_y}2$. Each vertex in $P$ gains two
+neighbours, so $B(T')-B(T)=3+2\sum_{y\notin P}t_y$. Consequently
+\[
+ F(T')-F(T)
+ =6+\sum_{y\notin P}\left(3+2t_y-6\binom{t_y}2\right).
+\]
+A labelled centre selects zero or two vertices of $P$, since
+$a+b+c=0$. Its ordinary edge count therefore increases by three or
+one, respectively. For $t_y=0,1,2$ the summand above is $3,5,1$,
+respectively. Equality of the total edge counts forces some $t_y=3$.
+
+Take $\Pi=\{0,a,b,c\}$. For a fixed labelled centre the two cards have
+the same colours, and all degrees outside $P$ agree. An unselected
+vertex of $P$ retains its colour in $\Pi$. A selected vertex of $P$
+has exactly one selected partner in $P$, so of its two incident pairs
+in $P$ one gains an edge and one loses an edge on the card. Its degree
+therefore agrees on both sides. This proves equality of the labelled
+contributions to $J_\Pi$ term by term.
+
+To compare the ordinary contributions, sum over ordered pairs consisting
+of a centre and a vertex whose degree is being tested. If both belong
+to $P$, the resulting colour is in $\Pi$. If both lie outside $P$,
+the centre has the same neighbourhood in both graphs and the tested
+vertex has the same incident edges before complementation. Hence neither
+case contributes to the difference.
+
+Fix $x\in P$ and $y\notin P$. If $xy$ is absent, then at centre $x$
+the degree of $y$ is unchanged, and at centre $y$ the colour of $x$
+remains in $\Pi$. If $xy$ is present, in either order the tested
+colour is $C_x+C_y$, which lies outside $\Pi$ precisely when
+$C_y\notin\Pi$. At centre $x$, the two pairs joining $y$ to
+$P\setminus\{x\}$ are toggled in the second graph alone, and all
+other pairs incident with $y$ have identical outcomes. The difference
+in the degree of $y$ is $2-2(t_y-1)=4-2t_y$. At centre $y$, exactly
+$t_y-1$ of the two new edges incident with $x$ are reversed by
+complementation, giving the same degree difference. Summing both
+orders and using equality of the labelled contributions, we obtain
+\[
+ 0=\mathcal J_\Pi(T')-\mathcal J_\Pi(T)
+  =2\sum_{y:\, C_y\notin\Pi}t_y(4-2t_y).
+\]
+Thus $\sum_{C_y\notin\Pi}t_y(t_y-2)=0$. A vertex with $t_y=3$ must
+have colour outside $\Pi$, since it is adjacent to all three non-zero
+colours in $\Pi$. It contributes $3$ to this last sum. There is room
+for at most one further summand, of value at least $-1$. This is
+impossible.
+\end{proof}
+
+\begin{lemma}\label{lem:lines-three}
+If the set of colours is precisely a line, then $T$ and $T'$ are
+colour-preservingly isomorphic.
+\end{lemma}
+
+\begin{proof}
+Write $a+b=c$ for the line. At a vertex $u$ of colour $a$,
+\[
+ D_u=(n_T(u,b)-n_T(u,c))([c]-[b]).
+\]
+The analogous expressions at the other colours show that the support
+of any non-zero change determines the colour of its centre. Subtracting
+the numbers of such centres from the known class sizes gives the
+number of zero changes in each class. We may therefore match the
+vertices within their classes so that $D'_u=D_u$ throughout. Summing
+\eqref{eq:lines-balance} over the vertices of colour $a$ shows that
+the numbers of edges between the classes $a,b$ and $a,c$ have the
+same increment. Applying the same argument at colour $b$ gives a
+common increment $\lambda$ for all three pairs of classes.
+
+\smallskip
+\noindent\emph{Two singleton classes.}
+Suppose the classes of $b,c$ are singletons and denote their vertices
+by $b,c$ as well. For each vertex of colour $a$ we know the difference
+of its adjacency indicators to $b$ and $c$. This identifies the vertices
+adjacent to just one of $b,c$ and specifies which one. Among the
+remaining vertices the number adjacent to both changes by $\lambda$.
+If $bc$ is unchanged, then $\lambda=0$ and matching the vertices of
+each neighbourhood type gives the desired isomorphism. Otherwise we
+may assume that $bc$ is added, so $\lambda=1$. By permuting vertices
+of colour $a$ with difference zero, we can arrange that just one
+vertex changes from being adjacent to neither of $b,c$ to being
+adjacent to both. Together with $bc$ this contradicts
+Lemma~\ref{lem:lines-triangle}.
+
+\smallskip
+\noindent\emph{Multiplicities $2,2,1$.}
+This is the only remaining possibility since $k\leq5$. Let the first
+two classes, of colours $a,b$, have size two, and let $c$ also denote
+the unique vertex of its colour. Write $A=(A_{ij})$ for the adjacency
+matrix between the first two classes, and $x_i,y_j$ for the indicators
+of adjacency to $c$ from the row and column vertices. Set
+\[
+ X=\sum_i x_i,\quad Y=\sum_j y_j,\quad N=\sum_{i,j} A_{ij},\qquad
+ r_i=\sum_j A_{ij}-x_i,\quad s_j=\sum_i A_{ij}-y_j .
+\]
+Our matching gives $r'_i=r_i$ and $s'_j=s_j$, and
+$X'-X=Y'-Y=N'-N=\lambda$.
+
+We first show that $\lambda=0$. Otherwise we may assume
+$1\leq\lambda\leq2$. Each of the two lists of indicators has length
+two and its sum increases. Thus no indicator decreases, since a decrease
+would offset any increase in the other entry. A row vertex has degree
+$r_i+2x_i$. When $x_i$ increases, its contribution to $B$ increases
+by $2r_i+1\geq1$, as $x_i$ was initially zero. If $N'=4$, its new
+row sum is two, so $r_i=1$ and the increase is three. The same bounds
+hold for the column vertices. The degree of $c$ increases from $X+Y$
+to $X+Y+2\lambda$, contributing an increase of
+$2\lambda(X+Y)+\lambda(2\lambda-1)\ge 2(X+Y)+1$. Hence
+\begin{equation}\label{eq:lines-wedges}
+ B(T')-B(T)\geq
+ 2\lambda+2(X+Y)+1+4\lambda\,\mathbf{1}_{\{N'=4\}}.
+\end{equation}
+Every triangle uses $c$ and an edge between a row vertex and a
+column vertex both adjacent to $c$, so $\tau(T')\leq\min(N',X'Y')$. Since $k=5$ and
+the number of edges increases by $3\lambda$,
+\[
+ F(T')-F(T)\geq
+ 15\lambda+B(T')-B(T)-6\min(N',X'Y').
+\]
+If $\lambda=2$, then $15\lambda>6\cdot4$. If $\lambda=1$ and
+$\min(X',Y')\leq1$, then $X'Y'\leq2$. In either case the difference
+is positive. Otherwise $\lambda=1$ and $X'=Y'=2$, giving $X=Y=1$.
+By \eqref{eq:lines-wedges} the difference is at least $15+7-18=4$
+when $N'\leq3$ and at least $15+11-24=2$ when $N'=4$. Each labelled
+centre selects either no colour classes or two whole classes, so its
+edge count increases by $3\lambda$ or $\lambda$, respectively.
+This contradicts equality of the total edge counts.
+
+We now have $\lambda=0$. The colour multiplicities and ordinary edge
+counts of the labelled cards agree separately for each labelled centre.
+For each possible change $D$, sum the ordinary edge counts over all
+cards with colour multiplicity vector $M+D$, and cancel the labelled
+contributions. The remaining sums agree. In particular, if $D_u$ is
+unique among the ordinary centres, then $e(T*u)=e(T'*u)$.
+
+Suppose that a row indicator changes. Since $X'=X$, the two indicators
+are interchanged, and both change. Each corresponding row sum takes
+the two values $r_i,r_i+1$, so $r_i\in\{0,1\}$. If the two differences
+are distinct, just one row has $r_i=1$. Its non-zero colour change
+is unique among all ordinary centres, since the support determines
+the class. With indicator zero this vertex has degree one, and its
+card retains the original edge count. With indicator one it has
+degree three, with neighbourhood consisting of $c$ and both column
+vertices. This neighbourhood spans $Y=Y'$ edges, so the change in
+edge count is $3-2Y\ne0$. The original edge counts agree, a
+contradiction. Thus whenever the indicators are interchanged the two
+row differences coincide. Exchanging the row vertices in $T'$ then
+matches both their indicators and their row sums. The same reasoning
+applies to the columns, using $X$ in place of $Y$. A permutation of
+columns leaves row sums and row indicators unchanged.
+
+It remains to compare two binary matrices of order two with identical
+row and column sums. Their difference has opposite entries in each
+row and in each column. If non-zero, this forces the matrices to be
+the two distinct permutation matrices. The degrees now agree at every
+vertex, and $F(T')=F(T)$ since the labelled edge counts agree. Thus
+$\tau(T')=\tau(T)$. Counting triangles through $c$ gives
+\[
+ x_1y_1+x_2y_2=x_1y_2+x_2y_1,\qquad (x_1-x_2)(y_1-y_2)=0 .
+\]
+Either the rows or the columns can therefore be interchanged without
+altering adjacency to $c$. This yields the required isomorphism.
+\end{proof}
+
+\subsection{One line and further colours}\label{sec:lines-one}
+
+\begin{lemma}\label{lem:lines-one}
+Suppose that the set of colours contains exactly one line and at
+least one colour off that line. Then $T$ and $T'$ are
+colour-preservingly isomorphic.
+\end{lemma}
+
+\begin{proof}
+Let the line be $\{a,b,c\}$, where $a+b=c$. The sum of two distinct
+colours, at least one of them off the line, is absent from the original
+set of colours. Indeed, the two summands and their sum would otherwise
+form another line. Moreover, no four distinct colours in the set can
+sum to zero. Any four would contain at least two of $a,b,c$, since
+there are at most five colours in all. If they contained all three,
+the fourth would be zero. If they contained just two, the remaining
+pair would sum to the third colour of the line, again producing a
+second line.
+
+Suppose first that all colour classes are singletons. For any pair
+$x,y$ with at least one colour off the line, the sum $C_x+C_y$ uniquely
+determines the unordered pair. Two pairs with a common end and the
+same sum coincide by cancellation, and disjoint pairs with the same
+sum would give four distinct colours summing to zero. Thus the
+coefficient at $C_x+C_y$ in $\sum_u D_u$ is precisely $2T_{xy}$,
+since this colour is absent initially. All edges with an end off the
+line are determined. Lemma~\ref{lem:lines-triangle} now gives $T=T'$.
+
+If a colour occurs more than once, then there are exactly five vertices
+and four distinct colours $a,b,c,d$, with one repeated colour. We
+claim that each non-zero change $D$ determines the colour of its
+centre, even when comparing centres in different graphs. Suppose the
+same change is possible at centres of distinct colours $p,q$. Then
+$D(p)=D(q)=0$, and translation by either $p$ or $q$ negates $D$.
+If $D\ne0$, choose $w$ with $D(w)<0$, which is possible since the
+coefficients of $D$ sum to zero. It follows that
+\[
+ D(w+p+q)=D(w)<0 .
+\]
+Both $w$ and $w+p+q$ must occur originally. They are distinct and
+neither can equal $p$ or $q$. This gives four distinct colours with
+zero sum, a contradiction. As before, the class sizes account for the
+centres with zero change, so a permutation within the classes gives
+\eqref{eq:lines-balance} at every vertex.
+
+If $d$ occurs twice, apply \eqref{eq:lines-balance} at each vertex of
+colour $d$ with $w$ any colour on the line. The colour $w+d$ is absent,
+so the number of neighbours of colour $w$ is fixed. Each such class
+is a singleton, and the two vertices of colour $d$ are non-adjacent.
+Thus all pairs with at least one end of colour $d$ agree. Lemma~\ref{lem:lines-triangle}
+applies.
+
+We may now suppose that the repeated colour is $a$. Denote the two
+vertices of this colour by $u,v$ and the remaining vertices by their
+colours $b,c,d$. For any vertex on the line, taking $w=d$ in
+\eqref{eq:lines-balance} fixes its adjacency to $d$, since the shifted
+colour is absent and $d$ occurs once. Put $\Delta_{ij}=T'_{ij}-T_{ij}$.
+Using \eqref{eq:lines-balance} at $u,v$ with $w=b$ and at $b$ with
+$w=a$ gives
+\[
+ \Delta_{ub}=\Delta_{uc},\qquad
+ \Delta_{vb}=\Delta_{vc},\qquad
+ \Delta_{ub}+\Delta_{vb}=\Delta_{bc}.
+\]
+If either of the first two common values is zero, the graphs can
+differ only on a triple consisting of $b,c$ and one vertex of colour
+$a$. Lemma~\ref{lem:lines-triangle} settles this case. Otherwise,
+since $|\Delta_{bc}|\leq1$, the two values have opposite signs and
+$\Delta_{bc}=0$. By interchanging $u,v$ if necessary, we may assume
+that $u$ gains both $b,c$ as neighbours and $v$ loses both.
+
+Set
+\[
+ \alpha=T_{ud},\qquad \beta=T_{vd},\qquad
+ p=T_{bd},\qquad q=T_{cd}.
+\]
+The number of edges between any two classes is unchanged. Thus
+$e(T')=e(T)$ and $e_i(T')=e_i(T)$ for every labelled centre, as
+$S_i$ is a union of classes. This gives $F(T')=F(T)$. The only
+degrees that change are those of $u,v$, from $\alpha,\beta+2$ to
+$\alpha+2,\beta$, respectively. Hence
+$B(T')-B(T)=2(\alpha-\beta)$. Triangles containing $bc$ and a vertex
+of colour $a$ are preserved in number. The pair $uv$ is absent, so
+the remaining changes in the triangle count consist of
+$\alpha(p+q)$ new triangles through $u,d$ and $\beta(p+q)$ lost
+triangles through $v,d$. Consequently
+\[
+ 0=F(T')-F(T)=(\alpha-\beta)\bigl(2-6(p+q)\bigr).
+\]
+The second factor cannot vanish for integral $p+q$. Thus
+$\alpha=\beta$, and the transposition of $u,v$ is a colour-preserving
+isomorphism.
+\end{proof}
+
+\subsection{Two lines}\label{sec:lines-two}
+
+Two distinct lines have at most one colour in common, since two
+colours of a line determine the third. With at most five vertices,
+two lines must meet in exactly one colour. All five colours occur
+once, and we may use the same letters for vertices and colours, writing
+\[
+ a=b+c=d+e.
+\]
+Let $I=\{b,c\}$ and $K=\{d,e\}$. Denote the matrix of adjacencies
+from $I$ to $K$ by $Y=(Y_{ij})_{i\in I,\,j\in K}$. Call a line
+\emph{full} or \emph{empty} if its three vertices induce a triangle
+or an independent set, respectively.
+
+\begin{lemma}\label{lem:lines-cross}
+The matrices $Y,Y'$ agree. On each line the three edge indicators
+either agree in the two graphs or change by a common non-zero amount.
+\end{lemma}
+
+\begin{proof}
+The four sums across the two sets give just two values,
+\[
+ b+d=c+e,\qquad b+e=c+d .
+\]
+They are distinct by cancellation and neither is an original colour.
+For instance, $b+d$ cannot equal $b$ or $d$ since the colours are
+non-zero. Equality to $a,c,e$ would imply $d=c$, $d=a$, $b=a$,
+respectively. Interchanging $d,e$ treats the other sum. All pairs
+within the lines have sums among the original colours, so comparing
+the two new coefficients in $\sum_u D_u$ gives, with rows and columns
+in the indicated orders,
+\[
+ Y'-Y=\begin{pmatrix}p&q\\-q&-p\end{pmatrix}.
+\]
+Let $i,j,h$ be the increments on $ab,ac,bc$. At $b,c$ the coefficient
+equalities are
+\[
+ 2j-i-h=p+q,\qquad 2i-j-h=-p-q .
+\]
+Their sum gives $i+j=2h$, whence $3(j-h)=p+q$. As $|p+q|\leq2$,
+we have $i=j=h$ and $p+q=0$. Applying the same argument to the
+second line replaces the row sums of $Y'-Y$ by its column sums.
+It gives equal increments on $ad,ae,de$ and $p-q=0$. Thus $p=q=0$.
+\end{proof}
+
+A change on just one line is excluded by
+Lemma~\ref{lem:lines-triangle}, whatever the edges on the other
+line. If both lines change in the same direction, we may take both
+to be empty in $T$ and full in $T'$. The common vertex $a$ is
+isolated in $T$ and remains isolated on the card centred there.
+In $T'$ every vertex belongs to a triangle. An ordinary centre
+cannot create an isolated vertex, since its neighbours retain their
+edges to the centre and all other vertices retain their incident
+edges. A labelled centre toggles at most one edge of each of the
+two triangles. Thus no card of $T'$ has an isolated vertex in its
+ordinary graph. Counting cards with such a vertex gives a contradiction.
+
+It remains to exclude a change in opposite directions. For this
+purpose set $\Pi=\{0,a,b,c\}$ in \eqref{eq:lines-outdegree}. The
+following calculation keeps the four entries of $Y$ arbitrary.
+
+\begin{lemma}\label{lem:lines-opposite}
+Suppose $Y'=Y$, the first line $abc$ is full and the second line
+$ade$ is empty in $T$, and their roles are reversed in $T'$. Put
+\[
+ s=\sum_{i\in I,\,j\in K}Y_{ij},\qquad
+ r_2=\sum_{i\in I}Y_{id}Y_{ie},\qquad
+ c_2=\sum_{j\in K}Y_{bj}Y_{cj}.
+\]
+Thus $r_2$ and $c_2$ count rows and columns whose entries are both one.
+Then
+\begin{equation}\label{eq:lines-opposite}
+ \mathcal J_\Pi(T')-\mathcal J_\Pi(T)
+   =16-2s-8r_2+8c_2\geq4.
+\end{equation}
+Moreover, each labelled centre contributes at least as much to
+$J_\Pi$ for $T'$ as for $T$.
+\end{lemma}
+
+\begin{proof}
+All five colours lie in the two cosets $\Pi$ and $d+\Pi$, since
+$e=d+a$. At an ordinary centre of colour in $\Pi$, every vertex
+retains its coset. At an ordinary centre of colour in $d+\Pi$,
+exactly the neighbours of the centre change cosets. We compute the
+difference in \eqref{eq:lines-opposite} by grouping the centres
+accordingly. All differences are taken from $T$ to $T'$.
+
+\smallskip
+\noindent\emph{Centre $a$.}
+The vertices counted in $J_\Pi$ are $d,e$ in both cards. The local
+complementation deletes just $bc$ in $T$ and just $de$ in $T'$.
+The sum of the degrees of $d,e$ is $s$ on the first card and $s+2$
+on the second. The contribution is therefore $2$.
+
+\smallskip
+\noindent\emph{A row centre $i\in I$.}
+Write $\bar i$ for the other row vertex and $\bar j$ for the other
+column vertex when $j\in K$. The vertices counted are again $d,e$.
+The neighbours of $i$ in $T$ are $a,\bar i$ and the column vertices
+$j$ for which $Y_{ij}=1$. In $T'$ only these column neighbours remain.
+For a fixed $j\in K$, the edge $ji$ is unchanged on both cards. The
+differences of the other three adjacency indicators at $j$ are
+\[
+\begin{array}{c|c}
+ \text{pair}&\text{difference after complementation at }i\\ \hline
+ ja&1-Y_{ij}\\
+ j\bar i&-Y_{ij}(1-2Y_{\bar i j})\\
+ j\bar j&1-2Y_{id}Y_{ie}
+\end{array}
+\]
+Indeed, $ja$ starts absent in $T$ and present in $T'$, and is
+toggled only in $T$ if $Y_{ij}=1$. The pair $j\bar i$ has common
+initial value $Y_{\bar i j}$ and is toggled under the same condition.
+The pair $j\bar j$ starts with difference one, whose sign is
+reversed precisely when both column vertices are neighbours of $i$.
+The degree difference at $j$ is therefore
+\[
+ 2-2Y_{ij}+2Y_{ij}Y_{\bar i j}-2Y_{id}Y_{ie}.
+\]
+Summing over $i$ and $j$ gives $8-2s+4c_2-4r_2$.
+
+\smallskip
+\noindent\emph{A column centre $j\in K$.}
+Put $q_j=\sum_{i\in I}Y_{ij}$. On the card from $T$ the vertices
+counted are $j,\bar j$ and the row neighbours of $j$. On the card
+from $T'$ they are $j,a$ and the same row neighbours, since now
+both $a$ and $\bar j$ are adjacent to $j$ and change cosets.
+The centre itself gains two in degree. On the first card $\bar j$
+has degree $q_{\bar j}$, as it is not adjacent to the centre.
+On the second card $a$ has degree $1+q_j$, since $a\bar j$ is
+deleted, $aj$ remains, and $a$ gains all the row neighbours of $j$.
+
+Consider a row neighbour $i$ of $j$. The edges $ia,ij$ are present
+on both cards. The pair $i\bar i$ starts present in $T$ and absent
+in $T'$, and is toggled on both sides if $Y_{\bar i j}=1$.
+Its difference is therefore $2Y_{\bar i j}-1$. The pair $i\bar j$
+has common initial value $Y_{i\bar j}$ and is toggled in $T'$ alone,
+giving difference $1-2Y_{i\bar j}$. The contribution of centre $j$
+is consequently
+\begin{align*}
+ &3+q_j-q_{\bar j}
+ +\sum_{i\in I}Y_{ij}\bigl(2Y_{\bar i j}-2Y_{i\bar j}\bigr)\\
+ &\qquad=3+q_j-q_{\bar j}+4Y_{bj}Y_{cj}-2r_2 .
+\end{align*}
+The two column centres together contribute $6+4c_2-4r_2$.
+
+Adding the three contributions proves the identity in
+\eqref{eq:lines-opposite}. We have $2r_2\leq s$ and
+$c_2\geq\max(0,s-2)$, since each column contains at most one entry
+equal to one unless it is counted in $c_2$. Thus the difference is
+at least
+\[
+ 16-6s+8\max(0,s-2)\geq4 .
+\]
+
+Finally, a fixed labelled centre gives the same colours on both sides,
+so the set of vertices counted in $J_\Pi$ is the same. On every
+line through a selected vertex, exactly one of the other two vertices
+is selected. After toggling, precisely one of the two incident pairs
+on that line is an edge, whether the line was empty or full. All
+pairs between $I$ and $K$ are treated identically in the two graphs.
+Hence selected vertices have equal degrees on the two cards. Among
+unselected vertices only $d,e$ can be counted, and each such vertex
+gains two in degree. This proves the assertion for labelled centres.
+\end{proof}
+
+\begin{proposition}\label{prop:lines}
+Under the hypotheses of Subsection~\ref{sec:lines}, if the set of
+colours contains a line, then $T$ and $T'$ are colour-preservingly
+isomorphic.
+\end{proposition}
+
+\begin{proof}
+For a unique line the conclusion follows from
+Lemmas~\ref{lem:lines-three} and~\ref{lem:lines-one}. If there are
+two lines, Lemma~\ref{lem:lines-cross} and the argument following it
+show that if an adjacency differs, then both lines change in opposite
+directions. This is impossible by Lemma~\ref{lem:lines-opposite},
+since the sum of $J_\Pi$ over all cards would strictly increase
+after orienting the comparison as in that lemma. Thus all adjacencies
+agree under the identification by colour.
+\end{proof}
+
+\section{Reconstruction with extra copies}\label{sec:padded}
+
+\begin{lemma}\label{lem:padded}
+Let \(Q\) be a simple graph on at most five vertices and let \(h\ge2\)
+be an integer. The multiset
+\[
+                  D_{\emptyset}(Q)+h[Q]
+\]
+determines \(Q\) up to isomorphism. Here \([Q]\) denotes the unlabelled
+isomorphism class of \(Q\), and the second summand adds \(h\) copies of
+this class.
+\end{lemma}
+
+\begin{proof}
+Suppose that two nonisomorphic graphs \(Q,Q'\) give the same multiset.
+They have the same order \(m\), and we may assume \(e(Q)\le e(Q')\).
+The multiplicity of \([Q']\) is at least \(h\). On the \(Q\) side
+all these occurrences must come from distinct centres of local
+complementation. The same argument applies in the reverse direction.
+Thus \(h\le m\), and we may choose representatives with \(Q'=Q*v\)
+for some vertex \(v\). Since the operation changes the graph, \(v\)
+has degree at least two, so \(m\ge3\).
+
+Adjoin \(5-m\) isolated vertices to each graph, retaining the notation
+\(Q,Q'\) for the resulting graphs. The augmented multisets remain
+equal if the number of extra copies is now taken to be
+\[
+                     h_0=h-(5-m).
+\]
+Indeed, adjoining the isolated vertices to
+every card of the original multiset gives precisely the new multiset,
+as each new centre contributes one copy of its own graph. We have
+\(0\le h_0\le5\). If \(h_0=0\), then \(m=3\) and \(\deg_Q(v)=2\).
+The relation \(Q'=Q*v\) still holds. Moreover, in each direction
+there are still at least two distinct centres at which complementation
+changes the graph and gives the edge count of the other graph.
+These are the original centres found by comparing multiplicities,
+and this assertion holds even if \(h_0<2\).
+
+We use the edge count and the sum of squared degrees. For a graph
+\(P\) of order five let
+\[
+ F(P)=\sum_i e(P*i),\qquad
+ \Psi(P)=\sum_i \deg_P(i)^2,\qquad
+ L_i(P)=\Psi(P*i)-\Psi(P).
+\]
+Write \(d_i=\deg_P(i)\) and let \(\tau(P)\) be the number of triangles.
+Complementation at \(i\) changes the edge count by
+\(\binom{d_i}{2}-2e(P[N_P(i)])\). Each triangle contributes to three
+of the neighbourhood edge counts. Summing and then comparing the
+two multisets gives
+\begin{align}
+ F(P)&=5e(P)+\sum_i\binom{d_i}{2}-6\tau(P), \label{eq:padded-edges}\\
+ F(Q)-F(Q')&=h_0\bigl(e(Q')-e(Q)\bigr). \label{eq:padded-first}
+\end{align}
+For an edge \(ij\) of \(P\) put
+\[
+ p_{ij}=d_i-1-2|N_P(i)\cap N_P(j)|.
+\]
+Among the \(d_i-1\) neighbours of \(i\) other than \(j\), each
+neighbour of \(j\) ceases to be one and each non-neighbour becomes
+one. Hence \(p_{ij}\) is the change in the degree of \(j\).
+Degrees outside \(N_P(i)\) are unchanged, so
+\begin{equation}\label{eq:padded-local}
+ L_i(P)=\sum_{j\in N_P(i)}p_{ij}(2d_j+p_{ij}).
+\end{equation}
+The sum of \(\Psi\) over the multiset for \(P\) is
+\((5+h_0)\Psi(P)+\sum_i L_i(P)\). We must therefore have
+\begin{equation}\label{eq:padded-second}
+ \mathcal R=
+ \sum_i\bigl(L_i(Q)-L_i(Q')\bigr)
+ -(5+h_0)\bigl(\Psi(Q')-\Psi(Q)\bigr)=0 .
+\end{equation}
+We consider the three possible degrees of \(v\). In what follows the
+unprimed degrees refer to \(Q\).
+
+\medskip\noindent
+\emph{Degree four.}
+At a centre of degree two or three the change in the edge count is
+odd, whereas at a centre of degree four it is even. Centres of degree
+at most one do not change the graph. Thus if \(d_v=4\), all the
+centres found by the multiplicity argument in either direction must
+have degree four. This includes the case \(e(Q')=e(Q)\).
+Choose a universal vertex \(i\ne v\) of \(Q\) and a universal vertex
+\(j\ne v\) of \(Q'\). Complementation at \(v\) reverses every adjacency
+among the other four vertices. If \(i\ne j\), it deletes \(ij\),
+contradicting the choice of \(j\). If \(i=j\), it deletes every edge
+from \(i\) to a vertex outside \(\{i,v\}\), again a contradiction.
+
+\medskip\noindent
+\emph{Degree two.}
+Let \(N_Q(v)=\{x,y\}\) and denote the other two vertices by \(z,w\).
+Since the edge count does not decrease, \(xy\) is absent and \(Q'\)
+is obtained by adding it. The sum of the degree binomials in
+\eqref{eq:padded-edges} increases by \(d_x+d_y\), and the number of
+triangles increases by \(c=|N_Q(x)\cap N_Q(y)|\).
+Equation~\eqref{eq:padded-first} becomes
+\[
+                         h_0=6c-5-d_x-d_y .
+\]
+The vertex \(v\) is a common neighbour. If \(c=1\), the right-hand
+side is at most \(-1\). If \(c=3\), both degrees are three and the
+right-hand side is \(7\). Thus \(c=2\). Choose \(z\) as the other
+common neighbour, and interchange \(x,y\) if necessary so that \(xw\)
+is absent. Write \(b,p\) for the edge indicators of \(yw,zw\),
+respectively. We obtain
+\[
+ (d_v,d_x,d_y,d_z,d_w)=(2,2,2+b,2+p,b+p),\qquad h_0=3-b .
+\]
+Only \(x,y\) gain one in degree, giving
+\(\Psi(Q')-\Psi(Q)=10+2b\).
+
+For clarity, the terms of \eqref{eq:padded-local} are displayed below.
+The entries follow by using \(b^2=b\) and \(p^2=p\).
+\[
+\begin{array}{c|r|r}
+ i & L_i(Q)&L_i(Q')\\ \hline
+ v&10+2b&-10-2b\\
+ x&10+2p&-8-4b\\
+ y&10+22b+2p-22bp&-8+28b-20bp\\
+ z&10+2b+22p-22bp&-10-2b+18p-18bp\\
+ w&-10bp&-12bp
+\end{array}
+\]
+For example, the two neighbours of \(x\) in \(Q\) are nonadjacent,
+so both gain one in degree on complementation at \(x\). In \(Q'\)
+the neighbours of \(x\) induce the path \(v,y,z\), so only the degree
+of \(y\) changes, decreasing by two. For the row of \(y\), its
+neighbours in \(Q\) are \(v,z\) and, when \(b=1\), also \(w\).
+The respective changes of degree are \(1+b,1+b-2bp,1+b-2p\), with
+the last term used only when \(b=1\). In \(Q'\) these changes become
+\(b,b-2bp,2+b-2p\), and the additional neighbour \(x\) has change
+\(b-2\). For \(z\), the possible neighbours are \(x,y,w\), the last present
+when \(p=1\). The corresponding changes in \(Q\) are
+\(1+p,1+p-2bp,1+p-2b\). In \(Q'\) the first two changes decrease
+by two because of the edge \(xy\), and the third stays the same.
+Finally \(w\) changes the graph only if \(bp=1\), in which case it
+deletes \(yz\). Summing the columns gives
+\[
+ \begin{aligned}
+ \mathcal R
+ &=76+6b+8p-4bp-(8-b)(10+2b)\\
+ &=(2-b)(4p-2)\ne0 ,
+ \end{aligned}
+\]
+contrary to \eqref{eq:padded-second}.
+
+\medskip\noindent
+\emph{Degree three.}
+Write \(N_Q(v)=\{x,y,z\}\), let \(w\) be the remaining vertex, and
+let \(a,b,c\) be the indicators of \(wx,wy,wz\), respectively.
+Here \(h_0\ge1\) by the observation about isolated vertices. There
+is at most one edge among \(x,y,z\), since the edge count does not
+decrease.
+
+First suppose that \(x,y,z\) are independent. Adding the three edges
+among them increases the sum of the degree binomials by
+\(9+2(a+b+c)\). The four vertices \(v,x,y,z\) now induce four triangles,
+and there are \(ab+ac+bc\) new triangles containing \(w\).
+Equations~\eqref{eq:padded-edges} and \eqref{eq:padded-first} give
+\[
+                 3h_0=6(ab+ac+bc)-2(a+b+c).
+\]
+If one indicator vanishes, say \(a=0\), the right-hand side is
+\(6bc-2(b+c)\le2bc\le2\). This contradicts \(h_0\ge1\).
+Thus \(Q=K_{2,3}\) and \(h_0=4\). The three vertices of degree two
+acquire degree four, increasing \(\Psi\) by \(36\).
+At \(v,w\) we have \(L_i(Q)=36\) and \(L_i(Q')=-36\).
+At any of \(x,y,z\), the two neighbours of degree three in \(Q\)
+each gain one in degree, giving \(L_i(Q)=14\). In \(Q'\) the two
+neighbours of degree three each lose one and the two neighbours of
+degree four each lose three, giving \(L_i(Q')=-40\). Hence
+\[
+                 \mathcal R=2\cdot72+3\cdot54-9\cdot36=-18,
+\]
+which violates \eqref{eq:padded-second}.
+
+Finally, suppose \(xy\) is the sole edge among \(x,y,z\).
+Complementation at \(v\) deletes \(xy\) and adds \(xz,yz\). The
+only degree that changes is that of \(z\), which rises from \(1+c\)
+to \(3+c\). The degree binomials therefore increase in sum by \(3+2c\).
+There is a net gain of one triangle containing \(v\) and of
+\(ac+bc-ab\) triangles containing \(w\). There is no other change in
+the triangle count. The two edge-count identities yield
+\[
+                     h_0=-2-2c-6ab+6ac+6bc .
+\]
+Since \(h_0\ge1\), we have \(c=1\), whence
+\[
+ \begin{aligned}
+ h_0&=-4+6a+6b-6ab,\\
+ (d_v,d_x,d_y,d_z,d_w)&=(3,2+a,2+b,2,1+a+b).
+ \end{aligned}
+\]
+Now \(\Psi(Q')-\Psi(Q)=12\). Applying \eqref{eq:padded-local} and
+using \(a^2=a,\ b^2=b\) gives
+\[
+\begin{array}{c|r|r}
+ i& L_i(Q)&L_i(Q')\\ \hline
+ v&12&-12\\
+ x&-8+20a-2b-18ab&-12\\
+ y&-8-2a+20b-18ab&-12\\
+ z&10+2a+2b&20-20a-20b\\
+ w&12a+12b-12ab&-12a-12b+12ab
+\end{array}
+\]
+For instance, in \(Q\) the neighbours of \(z\) are \(v,w\), whereas
+in \(Q'\) it is universal. In \(Q'\) the values of \(p_{zj}\) for
+\(j=v,x,y,w\) are respectively
+\(-1,1-2a,1-2b,3-2a-2b\), giving the fourth row. In \(Q\) the neighbours of
+\(x\) are \(v,y\) and possibly \(w\). The changes in their degrees are
+\(a-1,a-1-2ab,1+a-2b\), respectively, with the last term present
+only for \(a=1\). In \(Q'\), if \(a=0\), complementation at \(x\)
+deletes \(vz\), decreasing the degrees of \(v,z\) by one each.
+If \(a=1\), the neighbours of \(x\) induce the path \(v,z,w\), and
+only the degree of \(z\) changes, decreasing by two. Both give
+\(L_x(Q')=-12\). Interchanging \(x,y\) and \(a,b\) gives the next row.
+At \(w\) there is no change when \(a=b=0\). With exactly one of
+\(a,b\) equal to one, the operation adds the missing edge from \(z\)
+to the corresponding vertex in \(Q\) and deletes it in \(Q'\).
+With both equal to one, \(w\) has the same neighbourhood as \(v\).
+This gives the last row, since \(a+b-ab\) indicates that at least one
+of \(a,b\) is one. Thus
+\[
+ \begin{aligned}
+ \mathcal R
+ &=22+64a+64b-60ab-12(1+6a+6b-6ab)\\
+ &=10-8a-8b+12ab\equiv 2\pmod 4 .
+ \end{aligned}
+\]
+This last contradiction to \eqref{eq:padded-second} excludes all
+possible degrees of \(v\) and proves the lemma.
+\end{proof}
+
+\clearpage
+\section{The sharp bound}\label{sec:end}
+
+\begin{proof}[Proof of the main theorem]
+By Proposition~\ref{prop:alignment} it suffices to recover the ordinary
+graph up to a permutation within each colour class. If a card changes
+the number of zero vertices, Proposition~\ref{prop:active} gives the
+result directly. Otherwise Section~\ref{sec:stable} resolves every
+case with a crossing edge. In the separated case,
+Lemma~\ref{lem:padded} recovers the graph on the zero vertices, and
+Propositions~\ref{prop:noline} and~\ref{prop:lines} recover the graph
+on the nonzero vertices. This also covers empty parts, for which the
+isomorphism is unique. This proves sufficiency.
+
+For sharpness let $P$ be the triangular prism with triangles $123$
+and $456$ and matching edges $14,25,36$. Local complementation at $1$
+deletes $23$ and inserts $24,34$. The resulting graph $W$ is the wheel
+with hub $4$ and cyclic rim $(1,2,5,6,3)$. The prism is vertex-transitive,
+so each of its six centres gives a wheel. The five rim vertices of $W$
+are equivalent, and complementing at any of them gives a prism by
+involutivity. Complementing at the hub gives another wheel because
+the complement of a five-cycle is a five-cycle. These are precisely
+the transitions in~\cite[Example~10]{DP}.
+
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  dot/.style={draw=black,circle,fill=white,inner sep=0pt,minimum size=4.5mm,font=\small},
+  pivot/.style={dot,draw=ink,fill=ink,text=white},
+  keep/.style={line width=.62pt}, change/.style={draw=ink,densely dashed,line width=1pt}]
+  \begin{scope}[xshift=-3.3cm]
+    \node[pivot] (p1) at (0,1.65) {1};
+    \node[dot] (p2) at (1.85,-1.20) {2};
+    \node[dot] (p3) at (-1.85,-1.20) {3};
+    \node[dot] (p4) at (0,.48) {4};
+    \node[dot] (p5) at (.75,-.62) {5};
+    \node[dot] (p6) at (-.75,-.62) {6};
+    \draw[keep] (p2)--(p1)--(p3) (p4)--(p5)--(p6)--(p4)
+         (p1)--(p4) (p2)--(p5) (p3)--(p6);
+    \draw[change] (p2)--(p3);
+    \node at (0,-1.83) {$P$};
+  \end{scope}
+  \begin{scope}[xshift=3.3cm]
+    \node[pivot] (w1) at (90:1.65) {1};
+    \node[dot] (w2) at (18:1.65) {2};
+    \node[dot] (w5) at (-54:1.65) {5};
+    \node[dot] (w6) at (-126:1.65) {6};
+    \node[dot] (w3) at (162:1.65) {3};
+    \node[dot] (w4) at (0,0) {4};
+    \draw[keep] (w1)--(w2)--(w5)--(w6)--(w3)--(w1)
+       (w1)--(w4) (w5)--(w4) (w6)--(w4);
+    \draw[change] (w2)--(w4)--(w3);
+    \node at (0,-1.83) {$W$};
+  \end{scope}
+  \draw[<->,line width=.65pt] (-1.25,0)--(1.25,0)
+    node[midway,above] {$*\,1$};
+\end{tikzpicture}
+\par\smallskip
+{\small\textbf{Figure 1.} The numbers name ordinary vertices only.
+Dashed edges change at centre $1$.}
+\end{center}
+
+Let $I$ be the edgeless graph on five additional vertices, and put $G=P\sqcup I$,
+$H=W\sqcup I$. The isomorphisms just used extend by the identity on
+$I$. Each added vertex contributes one copy of the starting graph.
+Thus for every $R\subseteq V(I)$ we have
+\[
+ \begin{aligned}
+ D_R(G)&=5[G]_R+6[H]_R,\\
+ D_R(H)&=5[G]_R+(5+1)[H]_R .
+ \end{aligned}
+\]
+Yet $G$ has nine edges and $H$ has ten. Taking $R=V(I)$ leaves exactly
+six ordinary vertices and proves sharpness.
+\end{proof}
+
+\begin{corollary}
+For every $n\ge7$, any prescribed set of $n-5$ labels suffices.
+Moreover $\rho(11)=6$, and hence
+$\min_{n\ge7}\{n-\rho(n)\}=5$.
+\end{corollary}
+\begin{proof}
+The stated number of labels is at least two. At order eleven the
+construction in Section~\ref{sec:end} fails to be reconstructible
+for each choice of zero through five labels from $I$, whereas the
+theorem applies to every choice of six.
+\end{proof}
+
+The obstruction depends on the five isolated vertices through their
+contribution to the two multiplicities. Adding one more isolated
+labelled vertex gives one extra copy of each respective enlarged
+starting graph, destroying the equality. It is therefore
+natural to ask for which other orders $n$ one has $\rho(n)=n-5$, and
+how the uniform bound changes if the graphs are required to be connected.
+
+\clearpage
+\section*{Proof verification and contributions}
+The accompanying supplementary material contains a formal proof in
+Lean~4 of the uniform bound and of the exact threshold at order eleven.
+The verification uses structural cases and identities on finite sums.
+It does not enumerate the space of graphs or colourings. The formal
+proof and the exposition use different intermediate arguments in some
+cases. The supplementary material describes the correspondence.
+
+\smallskip\noindent\textit{Author contribution.}
+Aolie Yu posed the reconstruction problem, specified the role of
+prescribed labels, and directed the investigation towards a sharp
+uniform bound and a proof independent of exhaustive search.
+
+\smallskip\noindent\textit{Use of artificial intelligence.}
+OpenAI's ChatGPT, including Codex, contributed to developing the
+mathematical arguments, deriving and checking case distinctions,
+analysing the counterexample, locating related literature, writing
+and testing the formal proof, and drafting and revising the manuscript.
+Aolie Yu is the sole author.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Adcock}
+J.~C. Adcock, S. Morley-Short, A. Dahlberg and J.~W. Silverstone,
+Mapping graph state orbits under local complementation,
+\emph{Quantum} \textbf{4} (2020), 305.
+\href{https://doi.org/10.22331/q-2020-08-07-305}{doi:10.22331/q-2020-08-07-305}.
+
+\bibitem{DP}
+L.~E. Danielsen and M.~G. Parker,
+On the classification of all self-dual additive codes over $\mathrm{GF}(4)$
+of length up to 12,
+\emph{J. Combin. Theory Ser. A} \textbf{113} (2006), 1351--1367.
+\href{https://doi.org/10.1016/j.jcta.2005.12.004}{doi:10.1016/j.jcta.2005.12.004}.
+
+\bibitem{Oum}
+S. Oum, Rank-width and vertex-minors,
+\emph{J. Combin. Theory Ser. B} \textbf{95} (2005), 79--100.
+\href{https://doi.org/10.1016/j.jctb.2005.03.003}{doi:10.1016/j.jctb.2005.03.003}.
+
+\bibitem{Stanley}
+R.~P. Stanley, Reconstruction from vertex-switching,
+\emph{J. Combin. Theory Ser. B} \textbf{38} (1985), 132--138.
+\href{https://math.mit.edu/~rstan/pubs/pubfiles/63.pdf}{doi:10.1016/0095-8956(85)90078-4}.
+
+\bibitem{Thatte}
+B.~D. Thatte, $G$-reconstruction of graphs,
+\emph{Ars Combin.} \textbf{54} (2000), 293--299.
+\href{https://arxiv.org/abs/math/0608071}{arXiv:math/0608071}.
+
+\bibitem{VdN}
+M. Van den Nest, J. Dehaene and B. De Moor,
+Graphical description of the action of local Clifford transformations
+on graph states, \emph{Phys. Rev. A} \textbf{69} (2004), 022316.
+\href{https://doi.org/10.1103/PhysRevA.69.022316}{doi:10.1103/PhysRevA.69.022316}.
+\end{thebibliography}
+\end{document}
+
