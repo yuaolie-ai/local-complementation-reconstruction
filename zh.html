@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>部分标号图的局域补卡片重构与五点最优界 | Aolie Yu</title>
+<meta name="author" content="Aolie Yu">
+<meta name="description" content="Aolie Yu 关于部分标号图局域补卡片重构的数学预印本。在至少有两个预定标号时，至多五个未标号点可保证重构，且五是最优统一界。提供中英文论文、十一阶反例与 Lean 4 形式化证明。">
+<meta name="keywords" content="图重构，局域补，部分标号图，图论，组合数学，Lean 4">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f9f8f3">
+<link rel="canonical" href="https://yuaolie-ai.github.io/local-complementation-reconstruction/zh.html">
+<link rel="alternate" hreflang="en" href="https://yuaolie-ai.github.io/local-complementation-reconstruction/">
+<link rel="alternate" hreflang="zh-Hans" href="https://yuaolie-ai.github.io/local-complementation-reconstruction/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://yuaolie-ai.github.io/local-complementation-reconstruction/">
+<link rel="alternate" type="application/pdf" title="部分标号图的局域补卡片重构与五点最优界" href="https://yuaolie-ai.github.io/local-complementation-reconstruction/Yu_Local_Complementation_ZH.pdf">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="paper.css">
+<meta name="citation_title" content="部分标号图的局域补卡片重构与五点最优界">
+<meta name="citation_author" content="Aolie Yu">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_language" content="zh">
+<meta name="citation_abstract_html_url" content="https://yuaolie-ai.github.io/local-complementation-reconstruction/zh.html">
+<meta name="citation_pdf_url" content="https://yuaolie-ai.github.io/local-complementation-reconstruction/Yu_Local_Complementation_ZH.pdf">
+<meta name="citation_keywords" content="图重构，局域补，部分标号图，图论，组合数学，Lean 4">
+<meta property="og:type" content="article">
+<meta property="og:title" content="部分标号图的局域补卡片重构与五点最优界">
+<meta property="og:description" content="Aolie Yu 关于部分标号图局域补卡片重构的数学预印本。在至少有两个预定标号时，至多五个未标号点可保证重构，且五是最优统一界。提供中英文论文、十一阶反例与 Lean 4 形式化证明。">
+<meta property="og:url" content="https://yuaolie-ai.github.io/local-complementation-reconstruction/zh.html">
+<meta property="og:image" content="https://yuaolie-ai.github.io/local-complementation-reconstruction/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="由一次局域补互相转换的三棱柱和六点轮图">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","@id":"https://yuaolie-ai.github.io/local-complementation-reconstruction/zh.html#paper","url":"https://yuaolie-ai.github.io/local-complementation-reconstruction/zh.html","headline":"部分标号图的局域补卡片重构与五点最优界","name":"部分标号图的局域补卡片重构与五点最优界","alternateName":"Reconstructing partially labelled graphs from local complementations","author":{"@type":"Person","name":"Aolie Yu","givenName":"Aolie","familyName":"Yu"},"datePublished":"2026","inLanguage":"zh-Hans","creativeWorkStatus":"Preprint","abstract":"对有限简单图的每个顶点，分别将其开邻域所诱导的子图取补，保留全部顶点，隐去操作中心。每张所得卡片都只记录逐点固定预定标号集的同构类，卡片保留重数。本文证明，若至少有两个标号且未标号点至多五个，则卡片多重集唯一确定原图的保标号同构类。这个统一界最优。三棱柱和六点轮图分别添加五个带标号的孤立点后，两图不同构，却有完全相同的卡片多重集。因此在十一阶，保证所有图均可重构所需的最少标号数恰为六。证明先确定所有与标号点关联的边，再利用未标号点对标号集的二元邻接向量及其重数变化恢复其余边。","keywords":"图重构，局域补，部分标号图，图论，组合数学，Lean 4","encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://yuaolie-ai.github.io/local-complementation-reconstruction/Yu_Local_Complementation_ZH.pdf"},"image":"https://yuaolie-ai.github.io/local-complementation-reconstruction/preview.png","isAccessibleForFree":true,"translationOfWork":{"@id":"https://yuaolie-ai.github.io/local-complementation-reconstruction/#paper"}}</script>
+<script src="paper.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#paper">跳至论文</a>
+<header><div class="wrap bar">
+ <a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path stroke="#08655e" stroke-width="2" d="M20 4 36 32H4ZM20 4V17L12 27H28L20 17M4 32 12 27M36 32 28 27"/><g fill="#08655e"><circle cx="20" cy="4.5" r="4"/><circle cx="4.5" cy="32" r="4"/><circle cx="35.5" cy="32" r="4"/><circle cx="12" cy="27" r="3.2"/><circle cx="28" cy="27" r="3.2"/></g><circle cx="20" cy="17" r="4" fill="#c16a34"/></svg><span>图论与组合数学</span></a>
+ <nav aria-label="页内导航">
+  <a class="section" href="#proof">证明材料</a>
+  <a class="section" href="#cite">引用</a>
+  <a class="lang" href="./" lang="en" hreflang="en">English</a>
+  <a href="https://github.com/yuaolie-ai/local-complementation-reconstruction">GitHub<svg class="symbol" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5H15V15"/></svg></a>
+ </nav>
+</div></header>
+<main class="wrap" id="paper">
+ <div class="hero">
+  <article>
+   <div class="eyebrow"><span class="rule"></span>预印本<span class="divider">/</span>2026</div>
+   <h1>部分标号图的局域补<br>卡片重构与<em>五点最优界</em></h1>
+   <div class="byline"><span>Aolie Yu</span><span class="msc">MSC 2020 &nbsp; 05C60, 05C76</span></div>
+   <div class="actions">
+    <a class="primary" type="application/pdf" href="Yu_Local_Complementation_ZH.pdf"><svg class="symbol" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2H12L16 6V18H4ZM12 2V6H16M7 10H13M7 13H12"/></svg>阅读中文论文 <span>PDF</span></a>
+    <a href="Yu_Local_Complementation.pdf" hreflang="en" lang="en">English PDF<svg class="symbol" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5H15V15"/></svg></a>
+    <a href="Yu_Local_Complementation_ZH.tex" download>LaTeX<svg class="symbol" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2V13M5 8 10 13 15 8M3 13V17H17V13"/></svg></a>
+   </div>
+   <section class="abstract" id="abstract"><h2>摘要</h2>
+    <p>对有限简单图的每个顶点，分别将其开邻域所诱导的子图取补，保留全部顶点，隐去操作中心。每张所得卡片都只记录逐点固定预定标号集的同构类，卡片保留重数。本文证明，若至少有两个标号且未标号点至多五个，则卡片多重集唯一确定原图的保标号同构类。这个统一界最优。三棱柱和六点轮图分别添加五个带标号的孤立点后，两图不同构，却有完全相同的卡片多重集。因此在十一阶，保证所有图均可重构所需的最少标号数恰为六。证明先确定所有与标号点关联的边，再利用未标号点对标号集的二元邻接向量及其重数变化恢复其余边。</p>
+   </section>
+  </article>
+  <figure>
+   <div class="plate">
+    <div class="figure-head"><span>图 1 &nbsp; / &nbsp; 局域补</span><span id="count">9 条边</span></div>
+    <svg id="drawing" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 275" role="img" aria-labelledby="g-title g-desc">
+     <title id="g-title">三棱柱</title>
+     <desc id="g-desc">三角形 123 和 456 由边 14、25、36 连接，操作中心是顶点 1。</desc>
+     <g id="edges"><line data-edge="12" x1="165" y1="28" x2="35" y2="246"/><line data-edge="13" x1="165" y1="28" x2="295" y2="246"/><line data-edge="14" x1="165" y1="28" x2="165" y2="119"/><line data-edge="25" x1="35" y1="246" x2="112" y2="202"/><line data-edge="36" x1="295" y1="246" x2="218" y2="202"/><line data-edge="45" x1="165" y1="119" x2="112" y2="202"/><line data-edge="46" x1="165" y1="119" x2="218" y2="202"/><line data-edge="56" x1="112" y1="202" x2="218" y2="202"/><line data-edge="23" x1="35" y1="246" x2="295" y2="246" class="changed"/></g>
+     <g id="vertices"><g data-node="1" transform="translate(165 28)"><circle class="halo" r="26"/><circle r="15"/><text y="5">1</text></g><g data-node="2" transform="translate(35 246)"><circle r="15"/><text y="5">2</text></g><g data-node="3" transform="translate(295 246)"><circle r="15"/><text y="5">3</text></g><g data-node="4" transform="translate(165 119)"><circle r="15"/><text y="5">4</text></g><g data-node="5" transform="translate(112 202)"><circle r="15"/><text y="5">5</text></g><g data-node="6" transform="translate(218 202)"><circle r="15"/><text y="5">6</text></g></g>
+    </svg>
+    <div class="figure-name" id="graph-name">三棱柱 <i>P</i></div>
+    <button type="button" id="complement" hidden><svg class="symbol" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9A7 7 0 0 1 15 5L17 7M17 3V7H13M17 11A7 7 0 0 1 5 15L3 13M3 17V13H7"/></svg><span>在顶点 1 作局域补</span></button>
+   </div>
+   <figcaption aria-live="polite" aria-atomic="true"><span id="explain">在顶点 1 作局域补，删去边 23，添加边 24 和 34。三棱柱变成以顶点 4 为轮心的轮图。</span> 图中数字仅用于区分顶点。</figcaption>
+  </figure>
+ </div>
+ <section class="sharp section-block" id="sharpness">
+  <div>
+   <div class="eyebrow">第 7 节</div>
+   <h2>为什么五是最优界</h2>
+   <p>给三棱柱 <i>P</i> 和轮图 <i>W</i> 各加五个带标号的孤立点，得到 <i>G</i> 和 <i>H</i>。两图分别有九条边和十条边，因此不同构。但两副卡片都恰好含五张 <i>G</i> 和六张 <i>H</i>。</p>
+   <p>在孤立点作局域补，图保持不变。在三棱柱的任意顶点操作都得到轮图。在轮图的五个轮缘点操作都得到三棱柱，在轮心操作仍得到轮图。</p>
+  </div>
+  <div class="tablewrap">
+   <table>
+    <caption>十一阶反例的卡片重数</caption>
+    <thead><tr><th scope="col">原图</th><th scope="col">卡片类型 <i>G</i></th><th scope="col">卡片类型 <i>H</i></th></tr></thead>
+    <tbody><tr><th scope="row"><i>G</i> = <i>P</i> ⊔ 5<i>K</i><sub>1</sub></th><td>5</td><td>6</td></tr>
+    <tr><th scope="row"><i>H</i> = <i>W</i> ⊔ 5<i>K</i><sub>1</sub></th><td>5</td><td>6</td></tr></tbody>
+   </table>
+   <p class="note">每张卡片按保标号同构类计数。</p>
+  </div>
+ </section>
+ <section class="section-block" id="proof">
+  <div>
+   <div class="eyebrow">Lean 4.19.0 &nbsp; / &nbsp; Mathlib</div>
+   <h2>形式化证明</h2>
+   <p>论文给出独立完整的数学证明。形式化补充材料包含 Lean 源码、与论文章节逐一对应的复核指南，以及两次验证的日志。</p>
+  </div>
+  <div class="resources">
+   <a href="https://github.com/yuaolie-ai/local-complementation-reconstruction/blob/main/verification/HandProof.lean">Lean 证明源码<svg class="symbol" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5H15V15"/></svg></a>
+   <a href="https://github.com/yuaolie-ai/local-complementation-reconstruction/blob/main/verification/README.md">复核指南<svg class="symbol" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5H15V15"/></svg></a>
+   <a href="https://github.com/yuaolie-ai/local-complementation-reconstruction/blob/main/verification/Theorems.csv">782 个定理的索引<svg class="symbol" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5H15V15"/></svg></a>
+  </div>
+ </section>
+ <section class="section-block" id="cite">
+  <div>
+   <div class="eyebrow">BibTeX</div>
+   <h2>引用这篇预印本</h2>
+   <p class="citation" lang="en">Aolie Yu. <cite>Reconstructing partially labelled graphs from local complementations.</cite> Preprint, 2026.</p>
+   <div class="bib-actions"><a href="paper.bib" download>下载 .bib<svg class="symbol" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2V13M5 8 10 13 15 8M3 13V17H17V13"/></svg></a><button id="copy" type="button" hidden><svg class="symbol" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7H17V18H7ZM13 4V2H3V13H4"/></svg><span aria-live="polite">复制 BibTeX</span></button></div>
+  </div>
+  <pre tabindex="0" aria-label="BibTeX"><code id="bib">@misc{yu2026local,
+  author = {Yu, Aolie},
+  title  = {Reconstructing partially labelled graphs from local complementations},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://yuaolie-ai.github.io/local-complementation-reconstruction/}
+}</code></pre>
+ </section>
+</main>
+<footer><div class="wrap bar"><span>Aolie Yu &nbsp; · &nbsp; 2026</span><a href="#top">返回页首<svg class="symbol" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17V3M4 9 10 3 16 9"/></svg></a></div></footer>
+</body>
+</html>
