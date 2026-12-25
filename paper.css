@@ -175,6 +175,21 @@ html:lang(zh) .eyebrow, html:lang(zh) .figure-head {font-family:"Segoe UI","Ping
   .figure-head {font-size:11px}
   .actions {column-gap:10px}
 }
+/* Keep language navigation clear of the masthead on narrow screens. */
+@media(max-width:440px) {
+  .wide-field {display:none}
+  .bar .brand {font-size:17px}
+  nav {gap:16px}
+  h1 {font-size:7.75vw}
+}
+@media(min-width:1001px) and (max-height:880px) {
+  header .bar {height:64px}
+  .hero {padding-top:32px; padding-bottom:38px}
+  h1 {font-size:clamp(40px,4.05vw,55px); margin:12px 0 16px}
+  .actions {margin:18px 0 22px}
+  .abstract p:lang(en) {font-size:clamp(16px,1.26vw,17px); line-height:1.47}
+  .abstract h2 {font-size:24px; margin-bottom:6px}
+}
 @media print {
   body {background:white}
   .bar, button, .actions, .bib-actions, pre, .plate, figcaption, .skip {display:none}

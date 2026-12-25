@@ -2,6 +2,8 @@
 
 **Aolie Yu**
 
+[Paper homepage](https://yuaolie-ai.github.io/local-complementation-reconstruction/) · [中文论文主页](https://yuaolie-ai.github.io/local-complementation-reconstruction/zh.html) · [BibTeX](https://yuaolie-ai.github.io/local-complementation-reconstruction/paper.bib)
+
 [English paper (PDF)](Yu_Local_Complementation.pdf) · [中文论文（PDF）](Yu_Local_Complementation_ZH.pdf) · [Lean proof and verification instructions](verification/README.md)
 
 For each vertex of a finite simple graph, complement the subgraph induced by its open neighbourhood. Keep every vertex, but forget which vertex was used for each operation. How many vertex labels must persist across the resulting cards to recover the original graph?
