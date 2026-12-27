@@ -1,0 +1,61 @@
+{
+  "title": "Reconstructing partially labelled graphs from local complementations",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Yu, Aolie"
+    }
+  ],
+  "publication_date": "2026-12-25",
+  "description": "<p>For each vertex of a finite simple graph, complement the subgraph induced by its open neighbourhood and retain all vertices. The resulting multiset of graphs is given up to isomorphisms fixing a prescribed set of labels, with the centre of each operation hidden. We prove that if at least two vertices are labelled, the multiset determines the graph up to a label-preserving isomorphism whenever at most five vertices are unlabelled. The bound is sharp. Adjoining five labelled isolated vertices to each of the triangular prism and the wheel on six vertices gives two nonisomorphic graphs with the same multiset. Consequently six labels are necessary and sufficient for a uniform guarantee at order eleven. The proof first recovers every edge incident with a labelled vertex, up to a common renumbering of the unlabelled vertices. It then reconstructs the remaining graph by tracking changes in the multiplicities of its binary neighbourhood vectors.</p>\n<p><strong>部分标号图的局域补卡片重构与五点最优界</strong></p>\n<p>对有限简单图的每个顶点，分别将其开邻域所诱导的子图取补，保留全部顶点，隐去操作中心。每张所得卡片都只记录逐点固定预定标号集的同构类，卡片保留重数。本文证明，若至少有两个标号且未标号点至多五个，则卡片多重集唯一确定原图的保标号同构类。这个统一界最优。三棱柱和六点轮图分别添加五个带标号的孤立点后，两图不同构，却有完全相同的卡片多重集。因此在十一阶，保证所有图均可重构所需的最少标号数恰为六。证明先确定所有与标号点关联的边，再利用未标号点对标号集的二元邻接向量及其重数变化恢复其余边。</p>\n<p>The English and Chinese manuscripts each give a self-contained mathematical proof. The supplementary material includes the Lean 4 formalization, a theorem index and instructions for verifying the proof.</p>",
+  "language": "eng",
+  "keywords": [
+    "Graph theory",
+    "Combinatorics",
+    "Graph reconstruction",
+    "Local complementation",
+    "Partially labelled graphs",
+    "Vertex operations",
+    "Formal verification",
+    "Lean 4",
+    "MSC 2020 05C60",
+    "MSC 2020 05C76",
+    "图论",
+    "组合数学",
+    "图重构",
+    "局域补",
+    "部分标号图",
+    "形式化证明"
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://yuaolie-ai.github.io/local-complementation-reconstruction/",
+      "relation": "isDescribedBy"
+    },
+    {
+      "identifier": "https://yuaolie-ai.github.io/local-complementation-reconstruction/zh.html",
+      "relation": "isDescribedBy"
+    },
+    {
+      "identifier": "https://github.com/yuaolie-ai/local-complementation-reconstruction",
+      "relation": "isSupplementedBy"
+    },
+    {
+      "identifier": "https://github.com/yuaolie-ai/local-complementation-reconstruction/blob/7e431269c7469ecf84f4f7318cc8d29fbb66d73c/verification/HandProof.lean",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ],
+  "references": [
+    "J. C. Adcock, S. Morley-Short, A. Dahlberg and J. W. Silverstone. Mapping graph state orbits under local complementation. Quantum 4 (2020), 305. https://doi.org/10.22331/q-2020-08-07-305",
+    "L. E. Danielsen and M. G. Parker. On the classification of all self-dual additive codes over GF(4) of length up to 12. Journal of Combinatorial Theory, Series A 113 (2006), 1351–1367. https://doi.org/10.1016/j.jcta.2005.12.004",
+    "S. Oum. Rank-width and vertex-minors. Journal of Combinatorial Theory, Series B 95 (2005), 79–100. https://doi.org/10.1016/j.jctb.2005.03.003",
+    "R. P. Stanley. Reconstruction from vertex-switching. Journal of Combinatorial Theory, Series B 38 (1985), 132–138. https://doi.org/10.1016/0095-8956(85)90078-4",
+    "B. D. Thatte. G-reconstruction of graphs. Ars Combinatoria 54 (2000), 293–299. https://arxiv.org/abs/math/0608071",
+    "M. Van den Nest, J. Dehaene and B. De Moor. Graphical description of the action of local Clifford transformations on graph states. Physical Review A 69 (2004), 022316. https://doi.org/10.1103/PhysRevA.69.022316"
+  ],
+  "notes": "<p>Aolie Yu is the sole author. The author posed the reconstruction problem, specified the role of prescribed labels and directed the investigation towards a sharp uniform bound and a proof independent of exhaustive search.</p>\n<p>OpenAI’s ChatGPT, including Codex, assisted with mathematical arguments, case analysis, the counterexample, literature searches, writing and testing the formal proof, and drafting and revising the manuscripts.</p>"
+}
