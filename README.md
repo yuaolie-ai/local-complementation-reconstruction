@@ -1,6 +1,6 @@
 # Reconstructing partially labelled graphs from local complementations
 
-**Aolie Yu**
+**Aolie Yu** · [DOI 10.5281/zenodo.25681733](https://doi.org/10.5281/zenodo.25681733)
 
 [Paper homepage](https://yuaolie-ai.github.io/local-complementation-reconstruction/) · [中文论文主页](https://yuaolie-ai.github.io/local-complementation-reconstruction/zh.html) · [BibTeX](https://yuaolie-ai.github.io/local-complementation-reconstruction/paper.bib)
 
@@ -17,6 +17,26 @@ The sharpness example starts with the triangular prism and the six-vertex wheel.
 对有限简单图的每个顶点分别作一次局域补，保留所有顶点，隐去每张卡片的操作中心。任意预先指定至少两个标号顶点，只要未标号顶点至多有五个，卡片多重集就唯一确定原图的保标号同构类。五是对所有阶数都成立的最优统一上界。对于十一阶图，保证重构所需的最少标号数恰为六。
 
 中英文论文均给出完整的数学证明。形式化证明、定理对应表和复核步骤单独收录在 [verification](verification/README.md) 目录中。
+
+## Citation / 论文引用
+
+English preprint on Zenodo (v1) · 英文预印本（第 1 版）
+
+> Yu, A. (2026). *Reconstructing partially labelled graphs from local complementations*. Zenodo. [https://doi.org/10.5281/zenodo.25681733](https://doi.org/10.5281/zenodo.25681733)
+
+[BibTeX file / 引用文件](https://yuaolie-ai.github.io/local-complementation-reconstruction/paper.bib)
+
+```bibtex
+@misc{yu2026local,
+  author    = {Yu, Aolie},
+  title     = {Reconstructing partially labelled graphs from local complementations},
+  year      = {2026},
+  publisher = {Zenodo},
+  note      = {Preprint, v1},
+  doi       = {10.5281/zenodo.25681733},
+  url       = {https://doi.org/10.5281/zenodo.25681733}
+}
+```
 
 ## Files
 
